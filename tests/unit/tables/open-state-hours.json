@@ -1,0 +1,195 @@
+{
+ "fixture": {
+  "timezone": "Asia/Bangkok",
+  "weekly": {
+   "mon": [
+    {
+     "open": "10:00",
+     "close": "14:00"
+    },
+    {
+     "open": "16:00",
+     "close": "20:00"
+    }
+   ],
+   "tue": [
+    {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   ],
+   "wed": [
+    {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   ],
+   "thu": [
+    {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   ],
+   "fri": [
+    {
+     "open": "10:00",
+     "close": "24:00"
+    }
+   ],
+   "sat": [
+    {
+     "open": "18:00",
+     "close": "02:00"
+    }
+   ],
+   "sun": []
+  },
+  "special": [
+   {
+    "date": "2027-01-01",
+    "intervals": [],
+    "note": {
+     "th": "ZZFIX วันหยุด",
+     "en": "ZZFIX Holiday"
+    }
+   }
+  ]
+ },
+ "nights": {
+  "timezone": "Asia/Bangkok",
+  "weekly": {
+   "mon": [],
+   "tue": [],
+   "wed": [],
+   "thu": [],
+   "fri": [
+    {
+     "open": "20:00",
+     "close": "04:00"
+    }
+   ],
+   "sat": [
+    {
+     "open": "20:00",
+     "close": "04:30"
+    }
+   ],
+   "sun": [
+    {
+     "open": "21:15",
+     "close": "03:00"
+    }
+   ]
+  },
+  "special": [
+   {
+    "date": "2026-12-31",
+    "intervals": [
+     {
+      "open": "20:00",
+      "close": "06:00"
+     }
+    ],
+    "note": null
+   },
+   {
+    "date": "2027-01-01",
+    "intervals": [],
+    "note": null
+   }
+  ]
+ },
+ "late-special": {
+  "timezone": "Asia/Bangkok",
+  "weekly": {
+   "mon": [],
+   "tue": [],
+   "wed": [],
+   "thu": [],
+   "fri": [],
+   "sat": [],
+   "sun": []
+  },
+  "special": [
+   {
+    "date": "2027-01-28",
+    "intervals": [
+     {
+      "open": "09:00",
+      "close": "24:00"
+     }
+    ],
+    "note": null
+   },
+   {
+    "date": "2027-01-29",
+    "intervals": [
+     {
+      "open": "00:00",
+      "close": "12:00"
+     }
+    ],
+    "note": null
+   }
+  ]
+ },
+ "always": {
+  "timezone": "Asia/Bangkok",
+  "weekly": {
+   "mon": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "tue": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "wed": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "thu": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "fri": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "sat": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ],
+   "sun": [
+    {
+     "open": "00:00",
+     "close": "24:00"
+    }
+   ]
+  },
+  "special": [
+   {
+    "date": "2027-02-01",
+    "intervals": [
+     {
+      "open": "00:00",
+      "close": "23:59"
+     }
+    ],
+    "note": null
+   }
+  ]
+ }
+}

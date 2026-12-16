@@ -1,0 +1,4 @@
+#!/bin/zsh
+# ONE COMMAND: everything from a fresh copy of the project as it is now
+cd $(dirname $0); ./setup.sh | tee -a NOTES.md; ./stage.sh mkrt python3 mkrt.py; ./start.sh
+./stage.sh vec python3 -I vec_main.py; ./stage.sh pilot ./pilot.sh; ./stage.sh runs ./loop.sh; ./stage.sh render node render.mjs; ./stage.sh attack node attack.mjs; ./stage.sh attack2 node attack2.mjs; ./stage.sh rt node rt.mjs; ./stage.sh fin python3 fin.py; ./stage.sh mutgen python3 -I mut_gen.py; ./stage.sh mut node mut_run.mjs $PWD/base; ./stage.sh minimum node minimum.mjs; ./stage.sh imgtamper node imgtamper.mjs $PWD/base; ./stage.sh handoff node handoff_lost.mjs; sed "s/setDefaultTimeout(30000)/setDefaultTimeout(1500)/; s/{timeout:30000}/{timeout:6000}/g" drive.mjs > drive_fast.mjs; ./stage.sh mutants python3 mutants.py; ./stage.sh mutants2 python3 mutants2.py; ./stop.sh; cat stages.log | tail -12

@@ -1,0 +1,25 @@
+Mon Nov 30 18:05:59 +07 2026
+
+> chumi-site@0.1.0 typecheck
+> tsc --noEmit
+
+TYPECHECK exit 0
+
+> chumi-site@0.1.0 lint
+> eslint .
+
+LINT exit 0
+UNIT UTC exit 0
+ Test Files  26 passed (26)
+      Tests  3018 passed (3018)
+   Start at  11:06:26
+   Duration  125.66s (tests 96%, import 2%, transform 2%)
+
+JSON report written to /private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/qaV2/unit-UTC.json
+UNIT Asia/Bangkok exit 0
+ Test Files  26 passed (26)
+      Tests  3018 passed (3018)
+   Start at  18:08:34
+   Duration  116.43s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/qaV2/unit-Asia_Bangkok.json

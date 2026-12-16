@@ -1,0 +1,11 @@
+import { chromium } from '/private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/base/node_modules/@playwright/test/index.mjs';
+const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Bangkok',hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'});
+const p=await c.newPage();p.on('console',m=>console.log('CON',m.text()));
+await p.clock.setFixedTime(new Date('2026-12-01T12:00:00+07:00'));
+const dump=async l=>console.log('==',l,p.url(),'\n',await p.evaluate(()=>[...document.querySelectorAll('[data-testid]')].map(e=>e.dataset.testid+'|'+e.tagName+(e.type?':'+e.type:'')+'|'+(e.children.length<3?e.innerText.slice(0,70).replace(/\n/g,' / '):'')).join('\n ')));
+const B='http://127.0.0.1:4601';await p.goto(B+'/');await dump('menu');
+await p.goto(B+'/item/test-item-sizes');await dump('item');
+await p.goto(B+'/item/test-item-plain');await p.getByTestId('add-to-cart').click();await p.waitForTimeout(300);await dump('after add');
+await p.goto(B+'/cart');await dump('cart');console.log(await p.evaluate(()=>document.body.innerText));console.log(await p.evaluate(()=>JSON.stringify(localStorage)));
+await p.goto(B+'/checkout');await dump('checkout');console.log(await p.evaluate(()=>document.body.innerHTML.slice(0,6000)));
+await b.close();

@@ -1,0 +1,9 @@
+- start.sha = hashes of project at start. all.sh/all.log = clean run. copied port 4501 (also had to patch tests/e2e/support/site.ts:18 hardcoded 4317).
+- tsc 0, lint 0, unit UTC 2884, Bangkok 2884 pass.
+- ownership by wave snapshots clean (each wave only own files; test files changed: map.spec(w3) language,states,content.test,tileScan(F wave) by test author).
+- Menu by eye: menu.json == pictures (all rows). cutouts match. public/img identical to source/drinks, lychee absent.
+- Candidates: qrToPng fail silent PromptPayQr.tsx:~42; fromPrice cheapest; saveOrder w/ 20 future orders + reward -> order lost; notConfigured notice after marked_sent; OrderPage empty "next step" on closed.
+- e2e clean 361/361, 4.0m, no sleep. All 172 IDs of PLAN s3 appear; 0 skipped; LN-02/T-07/P-18/P-23 not in PLAN.
+- F: 20 future-dated orders + reward order => redeem kept, cart emptied, order NOT on device (device.ts saveOrderOrNothing / storage.ts:46-51). Without reward: shown, no notice, lost on reload.
+- F: after marked_sent w/o LINE id: "the shop has not been told" still stated.
+- break1 others OK: double tap 1 order; 2 tabs 1 order; 30 lines x99 = 366,300 correct; LINE link 30 lines 9383 chars equal; name injection safe.

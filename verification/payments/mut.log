@@ -1,0 +1,11 @@
+note throws on target 123 THROW TypeError: input.replace is not a function
+{
+  targets: 24034,
+  builds: 5520,
+  parse: 137232,
+  parseRefused: 136867,
+  crc: 3000,
+  structural: 48,
+  qr: 400,
+  bad: 0
+}

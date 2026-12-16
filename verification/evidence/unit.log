@@ -1,0 +1,32 @@
+
+> chumi-site@0.1.0 test:unit
+> TZ=UTC vitest run && TZ=Asia/Bangkok vitest run && TZ=America/Los_Angeles vitest run
+
+
+ RUN  v5.1.0 /Users/a20714/Desktop/Chumi
+
+
+ Test Files  24 passed (24)
+      Tests  2884 passed (2884)
+   Start at  01:43:30
+   Duration  25.98s (tests 93%, import 5%, transform 2%)
+
+
+ RUN  v5.1.0 /Users/a20714/Desktop/Chumi
+
+
+ Test Files  24 passed (24)
+      Tests  2884 passed (2884)
+   Start at  08:43:56
+   Duration  34.70s (tests 93%, import 5%, transform 2%)
+
+
+ RUN  v5.1.0 /Users/a20714/Desktop/Chumi
+
+
+ Test Files  24 passed (24)
+      Tests  2884 passed (2884)
+   Start at  17:44:31
+   Duration  32.37s (tests 95%, import 4%, transform 1%)
+
+unit exit 0

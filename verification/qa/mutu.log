@@ -1,0 +1,44 @@
+00 core      KILLED | src/core/money.ts | if (n > MAX_SATANG) -> if (n >= MAX_SATANG) | tests/unit/payments/qr.test.ts > P-24 createOrderQr > [P-24] a smallest and a largest amount
+01 core      KILLED | src/core/money.ts | return subtotal >= minimum -> return subtotal > minimum | tests/unit/order-build.test.ts > BO-04 minimum, pin and fee > [BO-04] at
+02 core      KILLED | src/core/text.ts | d.startsWith("0066") ? { ok: false, error: "ambiguous" } -> d.startsWith("0067") ? { ok: false, error: "ambiguous" } | tests/unit/core-text.test.ts > NT-01 > [NT-01] "0066812345678"
+03 core      KILLED | src/core/storage.ts | if (v > version) return -> if (v > version + 1) return | tests/unit/order-storage.test.ts > SG-05 stored orders and cart are untrusted > [SG-05] a newer version is nei
+4 NOT FOUND src/core/text.ts »＂″
+05 core      KILLED | src/core/text.ts | /(\p{M}{4})\p{M}+/gu -> /(\p{M}{5})\p{M}+/gu | tests/unit/core-text.test.ts > SA-01 > [SA-01] 5 marks become 4
+06 core      KILLED | src/core/storage.ts | if (old !== null && openEnvelope(old, version).kind === "new -> if (false) | tests/unit/order-storage.test.ts > SG-05 stored orders and cart are untrusted > [SG-05] a newer version is nei
+07 content   KILLED | src/content/menu.json | "priceSatang": 7500 -> "priceSatang": 7600 | tests/unit/content/golden-menu.test.ts > G-01 the menu equals the pictures > [G-01] Craft Tea: variants and pr
+08 content   KILLED | src/content/content.ts | if (Object.keys(params).some((name) => !used.has(name))) -> if (false) | tests/unit/content/strings.test.ts > I-06 Translate (fixture strings) > [I-06] an extra parameter fails
+09 content   KILLED | src/content/images.ts | "matcha-latte": "matcha-latte.png" -> "matcha-latte": "hojicha-latte.png" | tests/unit/order-pricing.test.ts > PR-13 seeded carts > [PR-13] 1,000 carts equal a naive BigInt implementatio
+10 content   KILLED | src/content/strings.en.json | Text copied; you must paste and send it -> Text copied; received | tests/unit/content/strings.test.ts > O-02 status.state.* claims nothing the site cannot know > [O-02] en statu
+11 content   KILLED | src/content/strings.th.json | "menu.heading": "เมนู" -> "menu.heading": "Menu" | tests/unit/content/strings.test.ts > I-02 languages > [I-02] every Thai value has Thai script, except language
+12 content   KILLED | src/content/strings.th.json | "menu.heading": "เมนู" -> "menu.heading": "฿" | tests/unit/payments/qr.test.ts > P-22 the matrix decodes to the payload > [P-22] 200 seeded (target, amount) p
+13 content   KILLED | src/content/content.ts | menu.ok && shop.ok && strings.ok -> menu.ok && shop.ok | tests/unit/content/load-content.test.ts > C-01 loadContent > [C-01] Thai strings with a missing key: an issue 
+14 content   SURVIVED | src/content/content.ts | __BUILD__ === "test" ? "test" : "production" -> "test" | 
+15 order     KILLED | src/order/pricing.ts | const total = addSatang(goods.value, fee.value); -> const total = addSatang(goods.value, (fee.value - Math.min(f | tests/unit/order-pricing.test.ts > PR-03 prices > [PR-03] every combination: s / low / extra none: qty x rewar
+16 order     KILLED | src/order/build.ts | if (totalSatang !== i.confirmedTotalSatang) -> if (totalSatang > i.confirmedTotalSatang) | tests/unit/order-build.test.ts > BO-01 > [BO-01] [BO-02] shown total 20301 instead of 20300: total_changed
+17 order     KILLED | src/order/storage.ts | now - x.createdAt <= MAX_AGE_MS -> now - x.createdAt < MAX_AGE_MS | tests/unit/order-storage.test.ts > SG-06 purge > [SG-06] exactly 7 days old
+18 order     KILLED | src/order/parse.ts | if (!o || o["build"] !== build) -> if (!o) | tests/unit/order-storage.test.ts > SG-05 stored orders and cart are untrusted > [SG-05] one bad order is dropp
+19 order     KILLED | src/order/capabilities.ts | (shop.privacy.contact === null || shop.privacy.noticeApprove -> (shop.privacy.contact === null) | tests/unit/order-capabilities.test.ts > K-01 one row of CONTRACTS 3.3 at a time > [K-01] final: privacy.notice
+20 order     SURVIVED | src/order/parse.ts | deltas <= l.unitSatang -> true | 
+21 order     KILLED | src/order/pricing.ts | .slice(0, g.min) -> .slice(0, 1) | tests/unit/order-pricing.test.ts > PR-14 pruneSelections and fromPrice > [PR-14] fromPrice(test-item-two) is 3
+22 order     KILLED | src/order/build.ts | quote !== null) errors.add("unexpected_field") -> false) errors.add("unexpected_field") | tests/unit/order-build.test.ts > BO-05 customer fields > [BO-05] pickup with pin is unexpected_field
+23 order     SURVIVED | src/order/build.ts | const rewardSatang = caps.loyalty ? i.rewardSatang : ZERO; -> const rewardSatang = i.rewardSatang; | 
+24 handoff   KILLED | src/handoff/hours.ts | s.start <= now && now < s.end -> s.start <= now && now <= s.end | tests/unit/handoff-hours.test.ts > [T-01] [T-02] opening and closing instants: 2026-11-24T20:00:00.000
+25 handoff   KILLED | src/handoff/delivery.ts | distanceMeters > radiusMeters || -> distanceMeters >= radiusMeters || | tests/unit/handoff-delivery.test.ts > F-02 radius on the rounded whole metre > [F-02] north, 999 m: radius one
+26 handoff   KILLED | src/handoff/handoff.ts | buildOrderText(o, "th") -> buildOrderText(o, o.lang) | tests/unit/handoff-line.test.ts > LN-09 device > [LN-09] iPhone: LINE
+27 handoff   KILLED | src/handoff/orderText.ts | o.build === "final" ? -> o.build !== "test" ? | tests/unit/handoff-line.test.ts > LN-01 exact text > [LN-01] preview: first and last lines say that it is not 
+28 handoff   KILLED | src/handoff/delivery.ts | const distanceMeters = haversineMeters(shop.location, rounde -> const distanceMeters = haversineMeters(shop.location, pin) | tests/unit/handoff-delivery.test.ts > F-04 pin > [F-04] the pin is rounded first: distance and fee come from t
+29 handoff   KILLED | src/handoff/handoff.ts | && maxTouchPoints > 1 -> && maxTouchPoints > 5 | tests/unit/handoff-line.test.ts > LN-09 device > [LN-09] iPad that says Macintosh: LINE
+30 handoff   KILLED | src/handoff/orderText.ts | line.itemName.en -> line.itemName.th | tests/unit/handoff-line.test.ts > LN-01 exact text > [LN-01] pickup, cash, Thai
+31 payments  KILLED | src/payments/payments.ts | qrcode(0, "M") -> qrcode(0, "L") | tests/unit/payments/qr.test.ts > P-25 the symbol > [P-25] P-01: error correction M
+32 payments  KILLED | src/payments/payload.ts | .toUpperCase().padStart(4, "0") -> .toUpperCase() | tests/unit/payments/qr.test.ts > P-22 the matrix decodes to the payload > [P-22] 200 seeded (target, amount) p
+33 payments  SURVIVED | src/payments/payments.ts |  || amountSatang !== orderTotalSatang) return no("mismatch") -> ) return no("mismatch") | 
+34 payments  SURVIVED | src/payments/payments.ts | QUIET_ZONE = 4 -> QUIET_ZONE = 3 | 
+35 payments  SURVIVED | src/payments/payload.ts | if (tag === "02" && value.startsWith("0066")) return -> if (false) return | 
+36 payments  SURVIVED | src/payments/payments.ts | return bits(again.value.modules) === bits(q.modules) ? -> return true ? | 
+37 payments  KILLED | src/payments/payload.ts | if (crc16(p.slice(0, -4)) !== p.slice(-4)) -> if (false) | tests/unit/payments/payload.test.ts > P-21 tampered payloads > [P-21] P-01: any one character changed is rejec
+38 loyalty   KILLED | src/loyalty/replay.ts | now < l.expiresAt ? -> now <= l.expiresAt ? | tests/unit/loyalty.test.ts > L-06 expiry > [L-06] at the expiry of the first
+39 loyalty   KILLED | src/loyalty/replay.ts | sort((a, b) => a.at - b.at) -> sort((a, b) => b.at - a.at) | tests/unit/loyalty.test.ts > L-06 expiry > [L-06] the oldest stamps are used first
+40 loyalty   KILLED | src/loyalty/loyalty.ts | if (find(s, "refund", orderId)) -> if (false) | tests/unit/loyalty.test.ts > L-04 one redeem and one refund per order > [L-04] second refund, and redeeming ag
+41 loyalty   KILLED | src/loyalty/loyalty.ts | a.rewardSatang < goods.value ? a.rewardSatang : goods.value -> a.rewardSatang | tests/unit/loyalty.test.ts > L-05 reward value and minimum > [L-05] subtotal 0: reward 0
+42 loyalty   KILLED | src/loyalty/loyalty.ts | o.state !== "marked_sent" -> o.state === "prepared" | tests/unit/loyalty.test.ts > L-03 when earned > [L-03] line_open_requested: not_sent
+43 loyalty   SURVIVED | src/loyalty/replay.ts | && e.at < l.expiresAt -> && e.at <= l.expiresAt | 

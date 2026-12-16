@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "ownerApprovedOn": null,
+  "categories": [
+    { "id": "chumi-classics", "name": { "th": "Chumi คลาสสิก", "en": "Chumi Classics" } },
+    { "id": "craft-tea", "name": { "th": "ชาคราฟต์", "en": "Craft Tea" } },
+    { "id": "fruit-tea", "name": { "th": "ชาผลไม้", "en": "Fruit Tea" } },
+    { "id": "japanese-tea", "name": { "th": "ชาญี่ปุ่น", "en": "Japanese Tea" } },
+    { "id": "seasonal", "name": { "th": "ตามฤดูกาล", "en": "Seasonal" } }
+  ],
+  "optionGroups": [
+    {
+      "id": "tea", "label": { "th": "เลือกชา", "en": "Choose your tea" }, "selection": "single", "min": 1, "max": 1,
+      "options": [
+        { "id": "darjeeling", "label": { "th": "ดาร์จีลิง", "en": "Darjeeling" }, "description": { "th": "รสชาติ: หอมกลิ่นมัสก์", "en": "Taste: musky" }, "deltaSatang": 0, "available": true },
+        { "id": "rose-tie-guan-yin", "label": { "th": "ทิกวนอิมกุหลาบ", "en": "Rose Tie Guan Yin" }, "description": { "th": "รสชาติ: หอมดอกไม้", "en": "Taste: floral" }, "deltaSatang": 0, "available": true },
+        { "id": "osmanthus-oolong", "label": { "th": "อู่หลงดอกหอมหมื่นลี้", "en": "Osmanthus Oolong" }, "description": { "th": "รสชาติ: หอมผลไม้", "en": "Taste: fruity" }, "deltaSatang": 0, "available": true },
+        { "id": "alpine", "label": { "th": "อัลไพน์", "en": "Alpine" }, "description": { "th": "รสชาติ: สดชื่น", "en": "Taste: fresh" }, "deltaSatang": 0, "available": true }
+      ]
+    },
+    {
+      "id": "fruit", "label": { "th": "ผลไม้", "en": "Fruit" }, "selection": "single", "min": 1, "max": 1,
+      "options": [
+        { "id": "mango", "label": { "th": "มะม่วง", "en": "Mango" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "passion-fruit", "label": { "th": "เสาวรส", "en": "Passion Fruit" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "lemon", "label": { "th": "เลมอน", "en": "Lemon" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "orange", "label": { "th": "ส้ม", "en": "Orange" }, "description": null, "deltaSatang": 0, "available": true }
+      ]
+    },
+    {
+      "id": "sweetness", "label": { "th": "ระดับความหวาน", "en": "Sweetness" }, "selection": "single", "min": 1, "max": 1,
+      "options": [
+        { "id": "sweet-0", "label": { "th": "0%", "en": "0%" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "sweet-30", "label": { "th": "30%", "en": "30%" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "sweet-50", "label": { "th": "50%", "en": "50%" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "sweet-70", "label": { "th": "70%", "en": "70%" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "sweet-100", "label": { "th": "100%", "en": "100%" }, "description": null, "deltaSatang": 0, "available": true }
+      ]
+    },
+    {
+      "id": "toppings", "label": { "th": "ท็อปปิ้ง", "en": "Toppings" }, "selection": "multi", "min": 0, "max": 6,
+      "options": [
+        { "id": "brown-sugar-bubbles", "label": { "th": "ไข่มุกบราวน์ชูการ์", "en": "Brown Sugar Bubbles" }, "description": null, "deltaSatang": 1000, "available": true },
+        { "id": "coconut-jelly", "label": { "th": "เยลลี่มะพร้าว", "en": "Coconut Jelly" }, "description": null, "deltaSatang": 1000, "available": true },
+        { "id": "brown-sugar-konjac-pearl", "label": { "th": "ไข่มุกบุกบราวน์ชูการ์", "en": "Brown Sugar Konjac Pearl" }, "description": null, "deltaSatang": 2000, "available": true },
+        { "id": "white-konjac-pearl", "label": { "th": "ไข่มุกบุกขาว", "en": "White Konjac Pearl" }, "description": null, "deltaSatang": 2000, "available": true },
+        { "id": "grass-jelly", "label": { "th": "เฉาก๊วย", "en": "Grass Jelly" }, "description": null, "deltaSatang": 2000, "available": true },
+        { "id": "pudding", "label": { "th": "พุดดิ้ง", "en": "Pudding" }, "description": null, "deltaSatang": 2000, "available": true }
+      ]
+    },
+    {
+      "id": "non-dairy", "label": { "th": "ทางเลือกที่ไม่ใช่นมวัว", "en": "Non-dairy" }, "selection": "single", "min": 0, "max": 1,
+      "options": [
+        { "id": "oat-milk", "label": { "th": "นมโอ๊ต", "en": "Oat Milk" }, "description": null, "deltaSatang": 2000, "available": true }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "assam-milk-tea", "categoryId": "chumi-classics", "name": { "th": "ชานมอัสสัม", "en": "Assam Milk Tea" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 6000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "dutch-chocolate-milk", "categoryId": "chumi-classics", "name": { "th": "นมช็อกโกแลตดัตช์", "en": "Dutch Chocolate Milk" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 8000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "pearl-lava-milk", "categoryId": "chumi-classics", "name": { "th": "นมไข่มุกลาวา", "en": "Pearl Lava Milk" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 8000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "pink-milk", "categoryId": "chumi-classics", "name": { "th": "นมชมพู", "en": "Pink Milk" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 6000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "craft-tea", "categoryId": "craft-tea", "name": { "th": "ชาคราฟต์", "en": "Craft Tea" }, "description": null, "available": true,
+      "variants": [
+        { "id": "pure-tea", "label": { "th": "ชาล้วน", "en": "Pure Tea" }, "priceSatang": 7000, "available": true },
+        { "id": "creamer-milk-tea", "label": { "th": "ชานมครีมเมอร์", "en": "Creamer Milk Tea" }, "priceSatang": 7500, "available": true },
+        { "id": "fresh-milk-tea", "label": { "th": "ชานมสด", "en": "Fresh Milk Tea" }, "priceSatang": 8000, "available": true }
+      ],
+      "optionGroups": [{ "groupId": "tea", "variantIds": null }, { "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "fruit-tea", "categoryId": "fruit-tea", "name": { "th": "ชาผลไม้", "en": "Fruit Tea" }, "description": { "th": "เบสชาอัลไพน์", "en": "Alpine tea base" }, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 9000, "available": true }],
+      "optionGroups": [{ "groupId": "fruit", "variantIds": null }, { "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "genmai-tea", "categoryId": "japanese-tea", "name": { "th": "ชาเก็นไม", "en": "Genmai Tea" }, "description": { "th": "ชาข้าวคั่ว", "en": "roasted rice tea" }, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 7000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "matcha-latte", "categoryId": "japanese-tea", "name": { "th": "มัทฉะลาเต้", "en": "Matcha Latte" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 8000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "hojicha-latte", "categoryId": "japanese-tea", "name": { "th": "โฮจิฉะลาเต้", "en": "Hojicha Latte" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": 8000, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    },
+    {
+      "id": "lychee-tea", "categoryId": "seasonal", "name": { "th": "ชาลิ้นจี่", "en": "Lychee Tea" }, "description": null, "available": true,
+      "variants": [{ "id": "only", "label": null, "priceSatang": null, "available": true }],
+      "optionGroups": [{ "groupId": "sweetness", "variantIds": null }, { "groupId": "toppings", "variantIds": null }]
+    }
+  ]
+}

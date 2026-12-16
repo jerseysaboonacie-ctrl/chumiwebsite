@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d5106f" />
+    <link rel="icon" href="data:," />
+    <title>Chumi</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- The only text that does not come from the strings files: it has to work when they do not (CONTRACTS 11.3). -->
+    <template id="boot-failure">
+      <main data-testid="boot-failure" role="alert" style="max-width: 36rem; margin: 0 auto; padding: 24px 16px; font: 16px/1.6 system-ui, sans-serif">
+        <h1 style="font-size: 1.25rem; font-weight: 700">
+          <span lang="th" style="display: block">ไม่สามารถแสดงหน้าเว็บนี้ได้</span>
+          <span lang="en" style="display: block">This site cannot be shown</span>
+        </h1>
+        <p lang="th">เกิดข้อผิดพลาดในเว็บไซต์ กรุณาโหลดหน้านี้ใหม่ หากยังไม่ได้ผล กรุณาสอบถามร้านโดยตรง</p>
+        <p lang="en">Something is wrong with this site. Please reload this page. If that does not help, please ask the shop directly.</p>
+      </main>
+    </template>
+    <noscript>
+      <p lang="th">เว็บไซต์นี้ต้องใช้ JavaScript</p>
+      <p lang="en">This site needs JavaScript.</p>
+    </noscript>
+    <script>
+      // The app's own file could not be loaded.
+      addEventListener("error", function (e) {
+        if (!(e.target instanceof HTMLScriptElement)) return;
+        var t = document.getElementById("boot-failure");
+        if (t) document.body.replaceChildren(t.content.cloneNode(true));
+      }, true);
+    </script>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

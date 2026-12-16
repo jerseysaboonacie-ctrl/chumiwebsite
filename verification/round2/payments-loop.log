@@ -1,0 +1,23 @@
+freeze 3bf29864ddbaee57 src ed91732b8cdd7203
+##### try1 seed 353295120 start 2026-11-30 20:27:40 load { 8.93 7.26 5.62 }
+drove 100 errors 0
+{"seed": 353295120, "stats": {"cases": 100, "ui": 27, "qr": 92, "png": 92, "zero": 5, "overflow": 3, "rewfee": 35, "rewfee_ui": 15, "tier": 35, "flat": 25, "satang": 64, "big13": 10, "rewgesub": 11, "line": 52, "copy": 45, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 20:28:48 RESULT=PASS exit 0
+consecutive PASS: 1 (try 1 seed 353295120 exit 0)
+##### try2 seed 241589374 start 2026-11-30 20:28:54 load { 9.13 7.86 5.99 }
+drove 100 errors 0
+{"seed": 241589374, "stats": {"cases": 100, "ui": 27, "qr": 92, "png": 92, "zero": 5, "overflow": 3, "rewfee": 35, "rewfee_ui": 15, "tier": 35, "flat": 25, "satang": 67, "big13": 9, "rewgesub": 13, "line": 43, "copy": 54, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 20:29:49 RESULT=PASS exit 0
+consecutive PASS: 2 (try 2 seed 241589374 exit 0)
+##### try3 seed 430510281 start 2026-11-30 20:29:56 load { 9.38 8.15 6.22 }
+drove 100 errors 0
+{"seed": 430510281, "stats": {"cases": 100, "ui": 27, "qr": 92, "png": 92, "zero": 5, "overflow": 3, "rewfee": 35, "rewfee_ui": 15, "tier": 35, "flat": 25, "satang": 70, "big13": 14, "rewgesub": 12, "line": 41, "copy": 56, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 20:30:54 RESULT=PASS exit 0
+consecutive PASS: 3 (try 3 seed 430510281 exit 0)
+LOOP DONE consecutive=3 tries=3

@@ -1,0 +1,55 @@
+{
+  "note": "Hand transcription of the pictures in source/menu/, made before any menu text was read. 'picture' is file and printed side. Text is as printed (line breaks removed).",
+  "items": [
+    { "section": "Chumi Classics", "name": "DUTCH CHOCOLATE MILK", "price": 80, "picture": "page-2-3.png left" },
+    { "section": "Chumi Classics", "name": "ASSAM MILK TEA", "price": 60, "picture": "page-2-3.png left" },
+    { "section": "Chumi Classics", "name": "PEARL LAVA MILK", "price": 80, "picture": "page-2-3.png left" },
+    { "section": "Chumi Classics", "name": "PINK MiLK", "price": 60, "picture": "page-2-3.png left" },
+    { "section": "Fruit Tea", "name": "MANGO", "price": 90, "picture": "page-4-5.png left, one shared price burst" },
+    { "section": "Fruit Tea", "name": "PASSION FRUIT", "price": 90, "picture": "page-4-5.png left, one shared price burst" },
+    { "section": "Fruit Tea", "name": "LEMON", "price": 90, "picture": "page-4-5.png left, one shared price burst" },
+    { "section": "Fruit Tea", "name": "ORANGE", "price": 90, "picture": "page-4-5.png left, one shared price burst" },
+    { "section": "Japanese Tea", "name": "GENMAI TEA", "price": 70, "subtitle": "roasted rice tea*", "picture": "page-4-5.png left" },
+    { "section": "Japanese Tea", "name": "MATCHA LATTE", "price": 80, "picture": "page-4-5.png left" },
+    { "section": "Japanese Tea", "name": "HOJICHA LATTE", "price": 80, "picture": "page-4-5.png left" },
+    { "section": "Seasonal*", "name": "LYCHEE TEA", "price": "none printed", "picture": "page-6-7.png right, three cups shown, no price and no cup labels" }
+  ],
+  "craftTea": {
+    "heading": "Craft Tea",
+    "subtitle": "make your own blend!",
+    "picture": "page-2-3.png right",
+    "steps": ["Choose your tea", "Choose your style"],
+    "teas": [
+      { "name": "DARJEELING", "taste": "MUSKY", "price": "none printed", "printedBenefit": "HELPS DIGESTION", "picture": "page-2-3.png right" },
+      { "name": "ROSE TIE GUAN YIN", "taste": "FLORAL", "price": "none printed", "printedBenefit": "REDUCES STRESS", "picture": "page-2-3.png right" },
+      { "name": "OSMANTHUS OOLONG", "taste": "FRUITY", "price": "none printed", "printedBenefit": "RAISES ENERGY", "picture": "page-2-3.png right" },
+      { "name": "ALPINE", "taste": "FRESH", "price": "none printed", "printedBenefit": "BOOSTS METABOLISM", "picture": "page-2-3.png right" }
+    ],
+    "styles": [
+      { "name": "PURE TEA", "price": 70, "picture": "page-2-3.png right" },
+      { "name": "CREAMER MILK TEA", "price": 75, "picture": "page-2-3.png right" },
+      { "name": "FRESH MILK TEA", "price": 80, "picture": "page-2-3.png right" }
+    ],
+    "milkBurst": { "name": "OAT MILK", "delta": 20, "printed": "+20", "picture": "page-2-3.png right, star beside step 2 above the fresh milk cup" }
+  },
+  "fruitTeaNote": { "text": "* ALPINE TEA BASE *", "picture": "page-4-5.png left, beside the cup" },
+  "addOns": {
+    "heading": "DON'T FORGET! choose your add-ons",
+    "toppings": [
+      { "name": "BROWN SUGAR BUBBLES", "price": 10, "picture": "page-4-5.png right" },
+      { "name": "COCONUT JELLY", "price": 10, "picture": "page-4-5.png right" },
+      { "name": "BROWN SUGAR KONJAC PEARL", "price": 20, "picture": "page-4-5.png right" },
+      { "name": "WHITE KONJAC PEARL", "price": 20, "picture": "page-4-5.png right" },
+      { "name": "GRASS JELLY", "price": 20, "picture": "page-4-5.png right" },
+      { "name": "PUDDING", "price": 20, "picture": "page-4-5.png right; announced as NEW TOPPING on page-6-7.png left, no price there" }
+    ],
+    "nonDairy": [{ "name": "OAT MILK", "price": 20, "picture": "page-4-5.png right, under NON - DAIRY" }],
+    "sweetness": [
+      { "percent": 0, "price": "none printed", "picture": "page-4-5.png right" },
+      { "percent": 30, "price": "none printed", "picture": "page-4-5.png right" },
+      { "percent": 50, "price": "none printed", "picture": "page-4-5.png right" },
+      { "percent": 70, "price": "none printed", "picture": "page-4-5.png right" },
+      { "percent": 100, "price": "none printed", "picture": "page-4-5.png right" }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
+for(const a of process.argv.slice(2)){const [port,dir]=a.split('=');const T={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+http.createServer((q,s)=>{let f=path.join(dir,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(dir)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(dir,'index.html');s.setHeader('content-type',T[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(s)}).listen(+port,'127.0.0.1')}

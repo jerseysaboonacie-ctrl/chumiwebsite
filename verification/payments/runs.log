@@ -1,0 +1,27 @@
+##### seed 128123878 start 2026-11-30 08:57:09
+2026-11-30 08:22:28 +0700 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty/UserActivity Assertion Using BATT (Charge:93%)           
+drove 100 errors 1
+{"seed": 128123878, "stats": {"cases": 100, "ui": 27, "qr": 95, "png": 95, "zero": 4, "overflow": 1, "rewfee": 35, "rewfee_ui": 15, "tier": 36, "flat": 25, "satang": 69, "big13": 10, "rewgesub": 10, "line": 57, "copy": 42, "totmax": 999999999999}}
+FAILS 1
+[27, "clipboard text", "ทดสอบ / TEST - NOT A REAL ORDER\nออเดอร์ใหม่ CM-261201-4B2ZGE\nเวลา 2026-12-01 12:00 (เวลาไทย)\nรวม 1,381.99 บาท / 1 รายการ / 36 ชิ้น\n---\n1. ZZFIX Pick Two x36 = 1,512 บาท\n   - ZZFIX Level: ZZFIX Low\n   - ZZFIX Two: ZZFIX Two A (+5 บาท), ZZFIX Two B (+7 บาท)\n---\nค่าสินค้า: 1,512 บาท\nใช้สแตมป์: -150 บาท (ร้านกรุณาตรวจสอบ)\nค่าส่งโดยประมาณ: 19.99 บาท (รอร้านยืนยัน)\nยอดรวม: 1,381.99 บาท\n---\nวิธีรับ: จัดส่ง\nชื่อ: \"QA\"\nโทร: 0800000000\nที่อยู่: \"ZZ 1\"\nพิกัด: https://www.google.com/maps/search/?api=1&query=1.00152%2C1.00887\nชำระเงิน: พร้อมเพย์ (เว็บไซต์ไม่ทราบว่าโอนแล้วหรือไม่)\nรุ่นเมนู: 251258e83bac\nราคาคำนวณบนเครื่องลูกค้า กรุณาตรวจสอบ\n=== จบออเดอร์ CM-261201-4B2ZGE ===\nทดสอบ / TEST - NOT A REAL ORDER", "ทดสอบ / TEST - NOT A REAL ORDER\nออเดอร์ใหม่ CM-261201-B444Y3\nเวลา 2026-12-01 12:00 (เวลาไทย)\nรวม 9,800,000,068.04 บาท / 2 รายการ / 100 ชิ้น\n
+exit 1
+end 2026-11-30 08:58:30
+2026-11-30 08:22:28 +0700 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty/UserActivity Assertion Using BATT (Charge:93%)           
+##### seed 153274587 start 2026-11-30 08:58:37
+2026-11-30 08:22:28 +0700 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty/UserActivity Assertion Using BATT (Charge:93%)           
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id CA0B044364885DF37C2DD215987893E8
+    at async one (/private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/drive.mjs:64:3)
+    at async file:///private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/drive.mjs:66:93
+    at async file:///private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/drive.mjs:66:20 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3
+exit 1
+end 2026-11-30 08:59:03
+2026-11-30 08:22:28 +0700 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty/UserActivity Assertion Using BATT (Charge:93%)           

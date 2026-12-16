@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "name": { "th": "ZZFIX ร้าน", "en": "ZZFIX Shop" },
+  "address": { "th": "ZZFIX ที่อยู่", "en": "ZZFIX Address" },
+  "location": { "lat": 1.0, "lng": 1.0 },
+  "phone": "+66000000000",
+  "hours": {
+    "timezone": "Asia/Bangkok",
+    "weekly": {
+      "mon": [{ "open": "10:00", "close": "14:00" }, { "open": "16:00", "close": "20:00" }],
+      "tue": [{ "open": "10:00", "close": "20:00" }],
+      "wed": [{ "open": "10:00", "close": "20:00" }],
+      "thu": [{ "open": "10:00", "close": "20:00" }],
+      "fri": [{ "open": "10:00", "close": "24:00" }],
+      "sat": [{ "open": "18:00", "close": "02:00" }],
+      "sun": []
+    },
+    "special": [{ "date": "2027-01-01", "intervals": [], "note": { "th": "ZZFIX วันหยุด", "en": "ZZFIX Holiday" } }]
+  },
+  "orderingWhenClosed": "block",
+  "lineAccountId": "@zzfix",
+  "promptPay": {
+    "target": "0000000000", "accountName": "ZZFIX PAYEE",
+    "verified": { "on": "2026-01-02", "target": "0000000000", "accountName": "ZZFIX PAYEE" }
+  },
+  "pickupEnabled": true,
+  "delivery": {
+    "radiusMeters": 3000, "minimumSatang": 10000,
+    "fee": { "kind": "tiered", "tiers": [{ "upToMeters": 1000, "feeSatang": 1500 }, { "upToMeters": 2000, "feeSatang": 2550 }, { "upToMeters": 3000, "feeSatang": 4000 }] },
+    "cashOnDelivery": true
+  },
+  "loyaltyEnabled": true,
+  "loyalty": {
+    "earnBasis": "order", "stampsPerUnit": 1, "minSubtotalSatang": 5000, "stampsForReward": 10, "rewardSatang": 2000,
+    "expiry": { "kind": "days", "days": 90 }
+  },
+  "map": {
+    "urlTemplate": "https://zzfix.invalid/ZZFIX/{z}/{x}/{y}.png",
+    "attribution": [{ "label": "ZZFIX tiles", "url": "https://zzfix.invalid/ZZFIX/copyright" }],
+    "minZoom": 3, "maxZoom": 19
+  },
+  "privacy": { "contact": "ZZFIX contact", "noticeApprovedOn": "2026-01-02" }
+}

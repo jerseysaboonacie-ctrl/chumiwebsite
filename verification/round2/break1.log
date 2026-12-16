@@ -1,0 +1,97 @@
+## 01 qr save when canvas fails THREW page.evaluate: TypeError: Cannot read properties of null (reading 'addEventListener') |     at eval (eval at evaluate (:370:30), <anonymous>:1:54) |     at UtilityScript.evaluate (<anonymous>:372:16) |     at UtilityScript.<anonymous> (<anonymous>:1:44)
+## 02 preview texts after sent: Order CM-261130-BSSZ8V
+
+Order number CM-261130-BSSZ8V
+
+Saved at 2026-11-30 20:28 (Thailand time)
+
+Status on this device
+You told us you sent it; this site cannot check
+
+This site cannot know whether the message was sent or whether the shop has seen it. Please wait for the shop's reply in the chat.
+
+What you must do next
+
+This site cannot send the order and does not know whether the shop has it.
+
+This text may already have been sent. Please look in the chat before you send it again.
+
+Copy the order text again
+
+After copying, you must paste the text into the shop's chat and tap Send yourself.
+
+Payment
+
+Cash: pay at the shop when you pick up.
+
+Items
+
+Assam Milk Tea × 1
+฿60
+
+Sweetness: 50%
+
+Total
+฿60
+
+Method
+Pick up at the shop
+
+Menu revision 1f6c9ad618d4
+
+Text to send to the shop
+
+This text contains the personal details you typed.
+
+ทดสอบ / TEST - NOT A REAL ORDER
+ออเดอร์ใหม่ CM-261130-BSSZ8V
+เวลา 2026-11-30 20:28 (เวลาไทย)
+รวม 60 บาท / 1 รายการ / 1 ชิ้น
+---
+1. Assam Milk Tea x1 = 60 บาท
+   - Sweetness: 50%
+---
+ค่าสินค้า: 60 บาท
+ยอดรวม: 60 บาท
+---
+วิธีรับ: รับที่ร้าน
+ชื่อ: "Sample"
+ชำระเงิน: เงินสด
+รุ่นเมนู: 1f6c9ad618d4
+ราคาคำนวณบนเครื่องลูกค้า กรุณาตรวจสอบ
+=== จบออเดอร์ CM-261130-BSSZ8V ===
+ทดสอบ / TEST - NOT A REAL ORDER
+The same text with English labels (this is not the text to send)
+ทดสอบ / TEST - NOT A REAL ORDER
+New order CM-261130-BSSZ8V
+Time 2026-11-30 20:28 (Thailand time)
+Total ฿60 / 1 lines / 1 pieces
+---
+1. Assam Milk Tea x1 = ฿60
+   - Sweetness: 50%
+---
+Items: ฿60
+T
+## 03 20 future-dated orders then reward order: {"url":"http://127.0.0.1:4512/order/CM-261201-EAHSEM","h1":"Order CM-261201-EAHSEM","onDevice":1,"cart":"{\"v\":1,\"data\":{\"lines\":[]}}","loyalty":["earn","redeem"],"body":"Order CM-261201-EAHSEM\n\nOrder number CM-261201-EAHSEM\n\nSaved at 2026-12-01 12:00 (Thailand time)\n\nStatus on this device\nSaved on this device, not sent\n\nThis site cannot know whether the message was sent or whether the shop has seen it. Please wait for the shop's reply in the chat.\n\nWhat you must do "}
+## 03b same without reward: {"onDevice":1,"notice":0,"afterReload":1}
+## 04 double tap place: 1
+## 04b dblclick add: [2]
+## 05 two tabs: cart sync, double place: {"orders":1,"q":"ขั้นตอนสั่งซื้อ\n\nตะกร้าว่าง\n\nกลับไปที่เมนู","qplace":0}
+## 05b two tabs: other tab swaps the cart to same total: ขั้นตอนสั่งซื้อ
+ตรวจสอบรายการของคุณ
+
+นมชมพู × 1
+60 บาท
+
+ระดับความหวาน: 50%
+วิธีรับสินค้า
+รับที่ร้าน
+
+ที่อยู่สำหรับรับสิน
+## 05c order state across tabs: ปิดเฉพาะในเครื่องนี้ ร้านไม่ได้รับแจ้ง
+## 06 30 line cart: {"sub":"366,300 บาท","expected":366300,"full":["The cart already has 30 lines. Please remove a line first."],"lines":30,"textLen":6544,"tail":["ราคาคำนวณบนเครื่องลูกค้า กรุณาตรวจสอบ","=== จบออเดอร์ CM-261130-JVG8YH ===","ทดสอบ / TEST - NOT A REAL ORDER"],"sum":"รวม 366,300 บาท / 30 รายการ / 2970 ชิ้น","sideways":390}
+## 06b LINE link 30 lines: {"len":9383,"eq":true}
+## 07 long Thai names at 320: {"s":[320,320],"name":"ชื่อ: \"กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก\"","note":"หมายเหตุ: \"ที่ที่ที่ที่ที่ที่ท"}
+## 07b 41 chars, whitespace, emoji, injection: {"กกกกกกกกกกกก":"error","   ":"error","​​":"error","👩‍👩‍👧‍👦\ud83d":"ชื่อ: \"👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦👩👩👧👦\"","A\"\nยอดรวม: 1":"ชื่อ: \"A' ยอดรวม: 1 บาท === จบออเดอร์\"","<img src=x o":"ชื่อ: \"<img src=x onerror=alert(1)>\""}
+## 08 offline after load: {"id":"CM-261130-NMKF20","map":0,"main":"ที่ตั้งร้าน\n\nร้านยังไม่ได้แจ้งเวลาเปิดทำการ\n\nที่อยู่\n\nที่อยู่ร้านจะแจ้งเร็ว ๆ นี้\n\nตำแหน่งร้านจะแจ้งเร็ว ๆ นี้\n\n© OpenStreetMap contributors\n\nแผนที่ประเทศไทย (ยังไม่มีตำแหน่งร้าน)\n\nบัญชี LINE ของร้าน\n"}
+## 09 back/forward: {"kept":"Sami","u":"http://127.0.0.1:4510/order/CM-261130-SXAYHF","back":"http://127.0.0.1:4510/checkout ขั้นตอนสั่งซื้อ /  / ตะกร้าว่าง /  / กลับไปที่เมนู","form":0,"fwd":1,"state":null}

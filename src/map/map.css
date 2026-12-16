@@ -1,0 +1,986 @@
+/* Colours and type can be set from outside with custom properties; without them the map still stands on its own (tests/harness). */
+.chumi-map,
+.chumi-pin {
+  --ink: var(--chumi-map-ink, #1b2545);
+  --paper: var(--chumi-map-paper, #ffffff);
+  --accent: var(--chumi-map-accent, #d6336c);
+  --on-accent: var(--chumi-map-on-accent, #ffffff);
+  --brand: var(--chumi-map-brand, #3a4fa6);
+  --on-brand: var(--chumi-map-on-brand, #ffffff);
+  --muted: var(--chumi-map-muted, #465273);
+  --soft: var(--chumi-map-soft, #d9edef);
+  --display: var(--chumi-map-font, inherit);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.chumi-map {
+  position: relative;
+  color: var(--ink);
+}
+
+.chumi-map p,
+.chumi-pin p,
+.chumi-pin h2 {
+  margin: 0;
+}
+
+.chumi-map-area {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.chumi-map-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--soft);
+}
+
+.chumi-map-canvas:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.chumi-map-area[data-gesture="twoFinger"] .chumi-map-canvas {
+  touch-action: pan-x pan-y;
+}
+
+/* One finger (10.2): page on both sides to scroll by, and never more than 60 % of the screen. */
+.chumi-map .chumi-map-frame {
+  margin-inline: 32px;
+}
+
+.chumi-map .chumi-map-area {
+  height: min(60svh, 420px);
+  border-radius: 20px;
+}
+
+.chumi-map-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 32px 0;
+}
+
+.chumi-map-info>p {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.chumi-map-address {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.chumi-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  box-sizing: border-box;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: var(--display);
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform 140ms var(--ease-out);
+}
+
+.chumi-map-link:active {
+  transform: scale(0.97);
+}
+
+.chumi-map-link path,
+.chumi-map-link circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chumi-map-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-inline: 32px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+/* Two fingers (CONTRACTS 0.15 e): one finger and a plain wheel always scroll the page, so the map needs no gutters. The page sets its height. */
+.chumi-map[data-gesture="twoFinger"] .chumi-map-frame {
+  margin-inline: 0;
+}
+
+.chumi-map[data-gesture="twoFinger"] .chumi-map-area {
+  height: var(--chumi-map-height, min(56svh, 420px));
+  border-radius: var(--chumi-map-radius, 0px);
+}
+
+.chumi-map[data-gesture="twoFinger"] .chumi-map-info {
+  position: relative;
+  z-index: 2;
+  margin: -24px 16px 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgb(46 16 25 / 0.14);
+}
+
+.chumi-map[data-gesture="twoFinger"] .chumi-map-link {
+  align-self: stretch;
+}
+
+.chumi-map[data-gesture="twoFinger"][data-failed] .chumi-map-info,
+.chumi-map[data-gesture="twoFinger"][data-bare] .chumi-map-info {
+  margin-top: 12px;
+}
+
+.chumi-map[data-gesture="twoFinger"] .chumi-map-fallback {
+  margin-inline: 16px;
+}
+
+.chumi-map-foot {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 32px;
+  z-index: 1;
+  display: flex;
+  flex-flow: row-reverse wrap-reverse;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 8px;
+  pointer-events: none;
+}
+
+.chumi-map-foot>* {
+  pointer-events: auto;
+}
+
+.chumi-map-foot>.chumi-map-hint {
+  margin-right: auto;
+}
+
+.chumi-map-hint {
+  display: inline-grid;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  pointer-events: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.chumi-map-hint>span {
+  grid-area: 1 / 1;
+}
+
+.chumi-map-hint>[data-by="wheel"] {
+  display: none;
+}
+
+.chumi-map-area[data-nudge] .chumi-map-hint {
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: chumi-map-nudge 400ms var(--ease-out);
+}
+
+.chumi-map-area[data-nudge="wheel"] .chumi-map-hint>[data-by="wheel"] {
+  display: block;
+}
+
+.chumi-map-area[data-nudge="wheel"] .chumi-map-hint:has([data-by="wheel"])>[data-by="touch"] {
+  display: none;
+}
+
+/* With a mouse, two fingers mean nothing: the hint is the wheel's. */
+@media (hover: hover) and (pointer: fine) {
+  .chumi-map-hint:has([data-by="wheel"])>[data-by="touch"] {
+    display: none;
+  }
+
+  .chumi-map-hint>[data-by="wheel"] {
+    display: block;
+  }
+}
+
+@keyframes chumi-map-nudge {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .chumi-map[data-gesture="twoFinger"] .chumi-map-info {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 360px;
+    margin: 0;
+  }
+
+  .chumi-map[data-gesture="twoFinger"][data-failed] .chumi-map-info,
+  .chumi-map[data-gesture="twoFinger"][data-bare] .chumi-map-info {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin-top: 12px;
+  }
+
+  .chumi-map[data-gesture="twoFinger"] .chumi-map-fallback {
+    margin-inline: 0;
+  }
+
+  .chumi-map-foot {
+    left: 400px;
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+.chumi-map-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chumi-map-zoom button,
+.chumi-map-button {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms var(--ease-out);
+}
+
+.chumi-map-zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-shadow: 0 2px 8px rgb(46 16 25 / 0.16);
+}
+
+.chumi-map-zoom button:active,
+.chumi-map-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.chumi-map-zoom :is(path, circle) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.chumi-map-button {
+  min-height: 48px;
+  padding: 10px 20px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.chumi-map-button[data-main] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.chumi-map-button[data-quiet] {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.chumi-map-button:disabled,
+.chumi-map-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chumi-map-zoom button:focus-visible,
+.chumi-map-button:focus-visible,
+.chumi-map-link:focus-visible,
+.chumi-map-credit a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The credits: real links in a small pill; the 44 px to tap are padding around it. */
+.chumi-map-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.chumi-map-foot>.chumi-map-credit {
+  margin-left: auto;
+}
+
+.chumi-map-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.chumi-map-credit a>span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.chumi-map .chumi-map-frame>.chumi-map-credit,
+.chumi-pin .chumi-map-frame>.chumi-map-credit {
+  margin-block: 12px 0;
+}
+
+.chumi-map-marker {
+  background: none;
+  border: 0;
+}
+
+.chumi-map-pin {
+  position: relative;
+  width: 56px;
+  height: 70px;
+}
+
+.chumi-map-pin-btn {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.chumi-map-pin-btn[data-idle] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.chumi-map-pin-btn>svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgb(46 16 25 / 0.28));
+  transition: transform 160ms var(--ease-out);
+  transform-origin: 50% 100%;
+}
+
+.chumi-map-pin-btn:active>svg {
+  transform: scale(0.94);
+}
+
+.chumi-map-pin-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.chumi-map-pin-body {
+  fill: var(--brand);
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.chumi-map-pin-hole {
+  fill: #ffffff;
+}
+
+.chumi-map-pin-shadow {
+  position: absolute;
+  left: 16px;
+  top: 60px;
+  width: 24px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(46 16 25 / 0.3);
+  filter: blur(3px);
+}
+
+.chumi-map-pulse {
+  position: absolute;
+  left: 8px;
+  top: 44px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0;
+  transform: scale(0.4);
+  animation: chumi-map-pulse 2.2s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+:root[data-loops="off"] .chumi-map-pulse {
+  animation-play-state: paused;
+}
+
+@keyframes chumi-map-pulse {
+  from {
+    transform: scale(0.4);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.chumi-map-chip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 4px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(46 16 25 / 0.2);
+  pointer-events: none;
+}
+
+.chumi-map-chip>i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chumi-map-pin[data-pin="wait"] {
+  visibility: hidden;
+}
+
+.chumi-map-pin[data-pin="drop"] .chumi-map-pin-btn {
+  animation: chumi-map-drop 420ms var(--ease-pop) both;
+}
+
+.chumi-map-pin[data-pin="drop"]>.chumi-map-pin-shadow {
+  animation: chumi-map-land 420ms var(--ease-out) both;
+}
+
+@keyframes chumi-map-drop {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes chumi-map-land {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chumi-map-area .chumi-map-radius {
+  fill: var(--brand);
+  fill-opacity: 0.08;
+  stroke: var(--brand);
+  stroke-opacity: 0.7;
+  stroke-width: 2;
+}
+
+/* The pin picker: all of the screen on a phone or a tablet, a centred dialog on a wide screen (CONTRACTS 0.15 f). */
+.chumi-pin {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.chumi-pin[open] {
+  display: grid;
+  grid-template: "head" auto "map" minmax(160px, 1fr) "foot" auto / minmax(0, 1fr);
+  overflow: auto;
+}
+
+.chumi-pin::backdrop {
+  background: rgb(46 16 25 / 0.45);
+}
+
+html:has(.chumi-pin[open]) {
+  overflow: hidden;
+}
+
+.chumi-pin-head {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px 12px;
+}
+
+.chumi-pin-head h2 {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.chumi-pin-head h2:focus {
+  outline: none;
+}
+
+.chumi-pin-head p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.chumi-pin-map {
+  grid-area: map;
+  display: flex;
+  min-height: 0;
+}
+
+.chumi-pin-map .chumi-map-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chumi-pin-map .chumi-map-area {
+  flex: 1;
+  min-height: 110px;
+}
+
+.chumi-pin-map .chumi-map-credit {
+  padding-inline: 12px;
+  margin-block: 8px 0;
+}
+
+.chumi-pin-foot {
+  grid-area: foot;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.chumi-pin-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.chumi-pin-notes:empty {
+  display: none;
+}
+
+.chumi-pin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chumi-pin-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 40px;
+  height: 52px;
+  margin: -50px 0 0 -20px;
+  pointer-events: none;
+}
+
+.chumi-pin-mark>svg {
+  position: relative;
+  display: block;
+  transition: transform 260ms var(--ease-pop);
+}
+
+.chumi-pin-mark path {
+  fill: var(--brand);
+  stroke: var(--on-brand);
+  stroke-width: 2.5;
+}
+
+.chumi-pin-mark circle {
+  fill: var(--on-brand);
+}
+
+.chumi-pin-mark>i {
+  position: absolute;
+  left: 12px;
+  bottom: -3px;
+  width: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(46 16 25 / 0.35);
+  filter: blur(2px);
+  transition: transform 260ms var(--ease-out), opacity 260ms var(--ease-out);
+}
+
+.chumi-map-area[data-moving] .chumi-pin-mark>svg {
+  transform: translateY(-10px);
+  transition: transform 140ms var(--ease-out);
+}
+
+.chumi-map-area[data-moving] .chumi-pin-mark>i {
+  transform: scale(0.7);
+  opacity: 0.6;
+  transition-duration: 140ms;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .chumi-pin[open] {
+    grid-template: "map head" auto "map foot" 1fr / minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .chumi-pin-map {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .chumi-pin {
+    inset: 0;
+    margin: auto;
+    width: min(960px, 92vw);
+    height: 86svh;
+    border-radius: 28px;
+    box-shadow: 0 -8px 40px rgb(46 16 25 / 0.18);
+  }
+
+  .chumi-pin[open] {
+    grid-template: "map head" auto "map foot" 1fr / minmax(0, 1.5fr) minmax(300px, 1fr);
+    overflow: hidden;
+  }
+
+  .chumi-pin-head {
+    padding: 28px 28px 12px;
+  }
+
+  .chumi-pin-foot {
+    padding: 12px 28px 28px;
+    justify-content: flex-end;
+  }
+
+  .chumi-pin-map .chumi-map-credit {
+    padding-bottom: 8px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .chumi-map-link:hover,
+  .chumi-map-button[data-main]:hover:not(:disabled) {
+    filter: brightness(0.9);
+  }
+
+  .chumi-map-zoom button:hover,
+  .chumi-map-button:hover:not([data-main], :disabled) {
+    background: var(--soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .chumi-map-area,
+  .chumi-map-area *,
+  .chumi-pin-mark,
+  .chumi-pin-mark *,
+  .chumi-map-link,
+  .chumi-map-button {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .chumi-map-area[data-moving] .chumi-pin-mark>svg,
+  .chumi-map-area[data-moving] .chumi-pin-mark>i,
+  .chumi-map-link:active,
+  .chumi-map-button:active,
+  .chumi-map-zoom button:active {
+    transform: none !important;
+  }
+}
+
+/* The tint: the shop map only (the pin picker keeps true colours). Never the marker pane. */
+.chumi-map :is(.leaflet-tile-pane, .leaflet-chumiStill-pane),
+.chumi-map-still {
+  filter: var(--chumi-map-tint, none);
+}
+
+/* The saved picture, when the live tiles fail: same height as the live map, the pin at the centre, a bar at the foot. */
+.chumi-map-fallback[data-still] {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.chumi-map .chumi-map-fallback[data-still] .chumi-map-frame {
+  margin-inline: 32px;
+}
+
+.chumi-map[data-gesture="twoFinger"] .chumi-map-fallback[data-still] .chumi-map-frame {
+  margin-inline: 0;
+}
+
+.chumi-map-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.chumi-map-still-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 50px;
+  margin: -50px 0 0 -20px;
+  pointer-events: none;
+}
+
+.chumi-map-still-pin>svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgb(46 16 25 / 0.28));
+}
+
+.chumi-map-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgb(46 16 25 / 0.18);
+}
+
+.chumi-map-bar>p {
+  flex: 1 1 200px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.chumi-map-bar .chumi-map-button {
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .chumi-map[data-gesture="twoFinger"] .chumi-map-bar {
+    left: 400px;
+  }
+}
+
+/* The pin's card: over the map's lower part, above the buttons' row. */
+.chumi-map-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 56px;
+  z-index: 3;
+  max-width: 320px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 10px 32px rgb(46 16 25 / 0.28);
+  transform-origin: 50% 100%;
+  animation: chumi-map-card 180ms var(--ease-out) both;
+}
+
+.chumi-map-card>img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.chumi-map-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chumi-map-card-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.chumi-map-card-body .chumi-map-link {
+  align-self: stretch;
+  margin-top: 6px;
+}
+
+.chumi-map-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(46 16 25 / 0.2);
+  touch-action: manipulation;
+}
+
+.chumi-map-card-close path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.chumi-map-card-close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@keyframes chumi-map-card {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes chumi-map-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .chumi-map-card {
+    left: auto;
+    right: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chumi-map-card {
+    animation: chumi-map-fade 180ms linear both !important;
+  }
+
+  .chumi-map-pulse {
+    display: none;
+  }
+}

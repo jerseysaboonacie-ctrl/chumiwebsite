@@ -1,0 +1,23 @@
+Mon Nov 30 18:05:59 +07 2026
+Fresh copy qaV2/clean of current project; baseline hashes start.sha
+- round1 diff read. Tests only strengthened (removed lines are imports / THAI regex). src/content/menu.json, shop.json, public/img unchanged from round 0.
+- cand NEW: qr.saveFailed tells customer to copy name+amount into bank app, but PromptPay ID is never shown => dead end (contract 0.13d wording, lead)
+- cand NEW: refund on closing prepared order fails (storage full): message "could not be recorded" & stamps lost (9.5)
+- Mon Nov 30 20:25:16 +07 2026 resumed; hashes match (only DECISIONS/PROGRESS differ). Rerunning whole suite from start.
+- $(date) break3 20:25-20:26 (no sleep): 0.13 a,b,c,d,e,f,g,j verified in app; 20 future orders FIXED; 7d/8d orders FIXED; notTold FIXED; closed FIXED; canvas FIXED (7 failure modes); (i) all failure points OK.
+- NEW: says-sent: order marked_sent saved, earn write fails -> stamp never recordable again (no retry). cart write failing after order saved -> cart back on reload. order.cannotKnow "wait for reply in the chat" on prepared/closed-unsent orders. storage notice "tab closes" but reload/leave loses too.
+- gates: final build refuses unverified/changed target/changed name (exit 1 x3); CF_PAGES refuses preview; preview-banner 0 in dist.
+- 20:28 typecheck/lint 0, unit 3018 x3 TZ, 3 builds 0. break4: #40 storage unavailable + LINE link navigates + back => order & QR lost, notice only says "tab closes". #41 quota at open_line, reload => "not sent", close refunds stamps (LINE was opened). #42 rewardNotSaved "try again": reward gone, total 82->102, 2nd press places at full price. #43 earn write fails => never recordable. #44 cart-emptying fails => cart(4) back after reload. #45 memory order overwrites closed state from other tab with marked_sent. #46 "choose pickup" when pickup not offered (inaccurate + outside_radius). #46b "send the slip in LINE"/"open LINE" with no LINE ID. #47 "You can move the map" when tiles failed. #48 Lychee: options usable + "complete this choice before adding to the cart".
+- Mon Nov 30 20:29:53 +07 2026 break1, break2, kb re-run on new code: all OK as before (no sleep). focus -> BODY after 'I copied it'/'I sent it' remains.
+- Mon Nov 30 20:31:51 +07 2026 suite: e2e 399 passed, unit 3018x3; IDs complete
+- 20:32 break5: #60 newer data: place order works in memory, following "Please reload" loses order, QR, cart; notice does not say so (MAJOR). #61 order write fails + cart write succeeds => after reload order AND cart gone. #63 "wait for the shop's reply in the chat" on prepared with no contact at all. #64 "correct the marked parts" with 0 marked fields. Rendered menu screenshot compared by eye: equal to pictures.
+- Mon Nov 30 20:36:11 +07 2026 sweep3 done (see sweep.log), fromPrice fuzz 4000/0, saveOrder purge fuzz 3000/0
+- Mon Nov 30 20:41:31 +07 2026 mut survivors so far: 02 FF quota name, 03 extra envelope key, 14 order in list (equivalent)
+- Mon Nov 30 20:50:53 +07 2026 more survivors: 21 cashDelivery when delivery off (0.8g), 30 catch in PromptPayQr.save, 52 wrapped lng
+- Mon Nov 30 21:03:07 +07 2026 survivors: 32 shown.current, 36 amount mismatch (unreachable), 56 putBack back=true (0.13i 'skipped' message untested)
+- Mon Nov 30 21:12:15 +07 2026 survivors: 38 waitForShop, 39 shopTotalWins (P-29 satisfied by other text), 53 rounded, 59 putOrder readback, 60 equivalent. 0.13i messages verified by probe (6 cases)
+- Mon Nov 30 21:21:21 +07 2026 survivors: 41 (leak), 43 loyalty parse refund stamps, 61 putBack refund not tied to orderId, 63 redeemStamps saved.ok (redeem save failing -> no reward untested; app OK by probe 32-1), 75 placed.current (backed by empty cart)
+- Mon Nov 30 21:30:16 +07 2026 survivors: 70 closed order text (0.13f), 73 equivalent, 77 storage event, 78 focus refresh (6.5). mutc running 81-88
+- Mon Nov 30 21:42:03 +07 2026 survivors 81 mustTapSend, 83 openState at place
+- Mon Nov 30 21:59:27 +07 2026 SLEEP began, discard mutc 85,86; survivors 84 too
+- Mon Nov 30 22:15:46 +07 2026 FINAL: valid mutations 0-84: 59 killed, 26 survived; 85-88 overlapped sleep 21:49:52, discarded. Writing report.

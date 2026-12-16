@@ -1,0 +1,45 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for getByTestId('add-to-cart')
+    - locator resolved to <button disabled type="button" data-testid="add-to-cart" class="press inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 py-2 text-center font-semibold border-green-900 bg-green-900 text-white disabled:border-stone-300 disabled:bg-stone-200 disabled:text-stone-600">ใส่ตะกร้า</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    9 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 500ms
+
+    at live (/private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/rt.mjs:11:11)
+    at async file:///private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/payqa/rt.mjs:18:38 {
+  log: [
+    "  - waiting for getByTestId('add-to-cart')",
+    '    - locator resolved to <button disabled type="button" data-testid="add-to-cart" class="press inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 py-2 text-center font-semibold border-green-900 bg-green-900 text-white disabled:border-stone-300 disabled:bg-stone-200 disabled:text-stone-600">ใส่ตะกร้า</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    9 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

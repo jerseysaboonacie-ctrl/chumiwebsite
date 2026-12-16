@@ -1,0 +1,72 @@
+## 30 20 future orders, reward=false: {"out":["placed:1/20/true","line:1/20/true","sent:1/20/true","closed:1/20/true"],"led":"er,er"}
+## 30 20 future orders, reward=true: {"out":["placed:1/20/true","line:1/20/true","sent:1/20/true","closed:1/20/true"],"led":"er,rd,er"}
+## 31 old order 7d-1: open:1/1 line-link:1/1 says-sent:1/1 close-order:1/1 after another order:1/2
+## 31 old order 7d: open:1/1 line-link:1/1 says-sent:1/1 close-order:1/1 after another order:1/2
+## 31 old order 7d+1ms: open:1/1 line-link:1/1 says-sent:1/1 close-order:1/1 after another order:0/1
+## 31 old order 8d: open:1/1 line-link:1/1 says-sent:1/1 close-order:1/1 after another order:0/1
+## 32 place+reward write 1 fails (one): {"w":"loyalty,lang","onOrder":0,"ords":0,"cart":1,"led":"er","al":"The stamp reward or the order could not be saved, so no order was made. Please try again.","notice":"Saving on this device failed. The latest changes are lost wh"}
+## 32 place+reward write 2 fails (one): {"w":"loyalty,orders,loyalty,lang","onOrder":0,"ords":0,"cart":1,"led":"er,rd,rf","al":"The stamp reward or the order could not be saved, so no order was made. Please try again.","notice":""}
+## 32 place+reward write 3 fails (one): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":1,"led":"er,rd","al":"","notice":"Saving on this device failed. The latest changes are lost wh"}
+## 32 place+reward write 4 fails (one): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":0,"led":"er,rd","al":"","notice":""}
+## 32 place+reward write 5 fails (one): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":0,"led":"er,rd","al":"","notice":""}
+## 32 place+reward write 1 fails (from): {"w":"loyalty,lang","onOrder":0,"ords":0,"cart":1,"led":"er","al":"The stamp reward or the order could not be saved, so no order was made. Please try again.","notice":"Saving on this device failed. The latest changes are lost wh"}
+## 32 place+reward write 2 fails (from): {"w":"loyalty,orders,loyalty,loyalty,lang","onOrder":0,"ords":0,"cart":1,"led":"er,rd","al":"No order was placed, and the stamps could not be put back on this device.","notice":"Saving on this device failed. The latest changes are lost wh"}
+## 32 place+reward write 3 fails (from): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":1,"led":"er,rd","al":"","notice":"Saving on this device failed. The latest changes are lost wh"}
+## 32 place+reward write 4 fails (from): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":0,"led":"er,rd","al":"","notice":""}
+## 32 place+reward write 5 fails (from): {"w":"loyalty,orders,cart,lang","onOrder":1,"ords":1,"cart":0,"led":"er,rd","al":"","notice":""}
+## 33 close-order write 1 fails (one): {"w":"orders","st":"Closed on this device only; the shop is not told","stored":"prepared","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nClosed on this device only; the shop is not told","The stamps could not be recorded on this device."],"closeable":0,"afterReload":"Saved on this device, not sent","closeAgain":1,"led2":"er,rd"}
+## 33 close-order write 2 fails (one): {"w":"orders,loyalty","st":"Closed on this device only; the shop is not told","stored":"closed_on_device","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nClosed on this device only; the shop is not told","The stamps could not be recorded on this device."],"closeable":0,"afterReload":"Closed on this device only; the shop is not told","closeAgain":0,"led2":"er,rd"}
+## 33 close-order write 1 fails (from): {"w":"orders","st":"Closed on this device only; the shop is not told","stored":"prepared","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nClosed on this device only; the shop is not told","The stamps could not be recorded on this device."],"closeable":0,"afterReload":"บันทึกไว้ในเครื่องนี้ ยังไม่ได้ส่งให้ร้าน","closeAgain":1,"led2":"er,rd"}
+## 33 close-order write 2 fails (from): {"w":"orders,loyalty","st":"Closed on this device only; the shop is not told","stored":"closed_on_device","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nClosed on this device only; the shop is not told","The stamps could not be recorded on this device."],"closeable":0,"afterReload":"ปิดเฉพาะในเครื่องนี้ ร้านไม่ได้รับแจ้ง","closeAgain":0,"led2":"er,rd"}
+## 33 says-sent write 1 fails (one): {"w":"orders","st":"You told us you sent it; this site cannot check","stored":"line_open_requested","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nYou told us you sent it; this site cannot check","The stamps could not be recorded on this device."],"closeable":1,"afterReload":"We tried to open LINE; you must tap Send","closeAgain":1,"led2":"er,rd"}
+## 33 says-sent write 2 fails (one): {"w":"orders,loyalty","st":"You told us you sent it; this site cannot check","stored":"marked_sent","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nYou told us you sent it; this site cannot check","The stamps could not be recorded on this device."],"closeable":1,"afterReload":"You told us you sent it; this site cannot check","closeAgain":1,"led2":"er,rd"}
+## 33 says-sent write 1 fails (from): {"w":"orders","st":"You told us you sent it; this site cannot check","stored":"line_open_requested","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nYou told us you sent it; this site cannot check","The stamps could not be recorded on this device."],"closeable":1,"afterReload":"เราลองเปิด LINE ให้แล้ว คุณต้องกดส่งข้อความเอง","closeAgain":1,"led2":"er,rd"}
+## 33 says-sent write 2 fails (from): {"w":"orders,loyalty","st":"You told us you sent it; this site cannot check","stored":"marked_sent","led":"er,rd","notes":["Saving on this device failed. The latest changes are lost when this tab closes.","Status on this device\nYou told us you sent it; this site cannot check","The stamps could not be recorded on this device."],"closeable":1,"afterReload":"คุณแจ้งเว็บไซต์ว่าคุณส่งข้อความแล้ว เว็บไซต์ตรวจสอบไม่ได้","closeAgain":1,"led2":"er,rd"}
+## 34 states LINE: 
+prepared th: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=0 line=1 copy=1 sent=0 close=1 qr=0 text=1 tel=1 off=0
+prepared en: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=0 line=1 copy=1 sent=0 close=1 qr=0 text=1 tel=1 off=0
+line_open_requested th: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+line_open_requested en: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+text_copied th: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+text_copied en: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+marked_sent th: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=0 close=1 qr=1 text=1 tel=1 off=0
+marked_sent en: state=1 notConf=0 again=0 next=1 mustTap=1 mustPaste=1 resend=1 line=1 copy=1 sent=0 close=1 qr=1 text=1 tel=1 off=0
+closed_on_device th: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device en: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device th: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device en: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+## 34 states noLINE: 
+prepared th: state=1 notConf=1 again=0 next=1 mustTap=0 mustPaste=1 resend=0 line=0 copy=1 sent=0 close=1 qr=0 text=1 tel=1 off=0
+prepared en: state=1 notConf=1 again=0 next=1 mustTap=0 mustPaste=1 resend=0 line=0 copy=1 sent=0 close=1 qr=0 text=1 tel=1 off=0
+text_copied th: state=1 notConf=0 again=1 next=1 mustTap=0 mustPaste=1 resend=1 line=0 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+text_copied en: state=1 notConf=0 again=1 next=1 mustTap=0 mustPaste=1 resend=1 line=0 copy=1 sent=1 close=1 qr=1 text=1 tel=1 off=0
+marked_sent th: state=1 notConf=0 again=1 next=1 mustTap=0 mustPaste=1 resend=1 line=0 copy=1 sent=0 close=1 qr=1 text=1 tel=1 off=0
+marked_sent en: state=1 notConf=0 again=1 next=1 mustTap=0 mustPaste=1 resend=1 line=0 copy=1 sent=0 close=1 qr=1 text=1 tel=1 off=0
+closed_on_device th: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device en: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device th: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+closed_on_device en: state=1 notConf=0 again=0 next=0 mustTap=0 mustPaste=0 resend=0 line=0 copy=0 sent=0 close=0 qr=0 text=1 tel=0 off=0
+## 34b closed while prepared, no LINE: Order CM-261201-J2W6M8 / Order number CM-261201-J2W6M8 / Saved at 2026-12-01 12:00 (Thailand time) / Status on this device / Closed on this device only; the shop is not told / This site cannot know whether the message was sent or whether the shop has seen it. Please wait for the shop's reply in the chat. / Payment / PromptPay / Items / ZZFIX Plain × 4 / ฿102 / Total / ฿102 / Method / Pick up at the shop / Menu revision 12416483a68a / Text to send to the shop / This text contains the personal details you typed. / ทดสอบ / TEST - NOT A REAL ORDER / ออเดอร์ใหม่ CM-261201-J2W6M8 / เวลา 2026-12-01 12:00 (เวลาไทย) / รวม 102 บาท / 1 รายการ / 4 ชิ้น / --- / 1. ZZFIX Plain x4 = 102 บาท / --- / ค่าสินค
+## 34c line_open_requested order while LINE ID later removed: Order CM-261201-23MWZ3 / Order number CM-261201-23MWZ3 / Saved at 2026-12-01 12:00 (Thailand time) / Status on this device / We tried to open LINE; you must tap Send / This site cannot know whether the message was sent or whether the shop has seen it. Please wait for the shop's reply in the chat. / What you must do next / This site cannot send the order and does not know whether the shop has it. / Call the shop: +66000000000 / This text may already have been sent. Please look in the chat before you send it again. / Copy the order text again / After copying, you must paste the text into the sho
+## 35 canvas toBlob null: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas toBlob throws: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas ctx null: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas ctx throws: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas createObjectURL throws: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas click throws: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35 canvas fillRect throws: {"before":[1,""],"th":true,"en":"The picture could not be saved. Use a sc","role":"status","qr":1,"dl":"promptpay-qr.png","cleared":true}
+## 35b canvas toBlob never answers: {"msg":""}
+## 36 two tabs, one reward: {"r":["fulfilled","rejected"],"orders":[["A",2000]],"led":"er,rd","qurl":"http://127.0.0.1:4512/checkout","pu":"http://127.0.0.1:4512/order/CM-261201-9MZAGA"}
+## 36b second tab stale: no storage event, same reward, cart refilled: {"orders":[["A",2000]],"led":"er,rd","q":["Please correct the marked parts.\n\nThe total has changed. Please look at the new total and save again."]}
+## 36c other tab clears data mid checkout: ขั้นตอนสั่งซื้อ
+
+ตะกร้าว่าง
+
+กลับไปที่เมนู
+## 36d other tab closes the order; this tab taps sent: {"q":"ปิดเฉพาะในเครื่องนี้ ร้านไม่ได้รับแจ้ง","stored":"closed_on_device","led":""}
+## 37 from price: Craft Tea
+From ฿70
+## 38 texts: {"orders":" device\n\nThere are no orders on this device\n\nThis list is only on this device. When another order is saved, orders over 7 days old, and all but 20, are removed.","keep":"When another order is saved, orders over 7 days old, and all but 20, are removed. The rest stays until you or the browser clears it."}
+## 39 21st order: which goes: {"n":20,"oldestGone":true,"second":true}
+## 39b updating an old one of 25 stored: {"n":20,"kept0":true,"state":"line_open_requested","ids5":[true,false,false,false,false,false,true,true]}
+## 39c LINE link opens on full storage after newer: {"reward":0,"stamps":0,"notice":"The data on this device comes from a newer version of this site. Please reload this page. Until then nothing is saved over it.\n\nReload this page"}

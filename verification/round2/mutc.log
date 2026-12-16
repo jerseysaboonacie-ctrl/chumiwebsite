@@ -1,0 +1,15 @@
+74 21:12:15-21:12:26 app      KILLED by e2e loyalty | orderEvents.ts | before.state === "prepared" && before.rewardUsed -> before.rewardUsed | [phone] › tests/e2e/loyalty.spec.ts:46:1 › [L-09] closing after the handoff refunds nothing ───
+75 21:12:26-21:16:53 app      SURVIVED by full e2e | CheckoutPage.tsx | if (placed.current) return; ->  | 
+76 21:16:53-21:17:17 app      KILLED by e2e language | App.tsx | saveLang(store, to); ->  | [phone] › tests/e2e/language.spec.ts:109:1 › [I-05] the choice survives a reload and a direct load of another route 
+77 21:17:17-21:21:59 app      SURVIVED by full e2e | App.tsx | window.addEventListener("storage", device.refresh); ->  | 
+78 21:21:59-21:26:18 app      SURVIVED by full e2e | App.tsx | window.addEventListener("focus", tick); ->  | 
+79 21:26:18-21:26:52 app      KILLED by e2e states | DeliveryPoint.tsx | fix.accuracyMeters <= GOOD_ACCURACY_METERS -> fix.accuracyMeters <= 150 | [phone] › tests/e2e/states.spec.ts:138:3 › E-11 tiles blocked › [E-11] a 101 m fix does not ───
+80 21:26:52-21:27:15 app      KILLED by e2e handoff | OrderPage.tsx | {again && <p className={NOTICE}>{t("order.resendWarning")}</ ->  | [phone] › tests/e2e/handoff.spec.ts:85:43 › [LN-13] th: LINE opens by a normal link, open_line is stored first, and nothing reads as sent 
+81 21:27:15-21:31:16 app      SURVIVED by full e2e | OrderPage.tsx | <p>{t("order.mustTapSend")}</p> ->  | 
+82 21:31:16-21:31:37 app      KILLED by e2e final-build | Layout.tsx | __BUILD__ === "preview" ? -> __BUILD__ !== "test" ? | [phone] › tests/e2e/final-build.spec.ts:47:43 › [B-10] final, route 1 of 8: no price, no order controls, in both languages 
+83 21:31:37-21:37:20 app      SURVIVED by full e2e | place.ts | orderId: id, openState: getOpenState(shop.hours, now) -> orderId: id, openState: { kind: "unknown" } | 
+84 21:37:20-21:43:18 app      SURVIVED by full e2e | place.ts | device.refresh();   const { cart -> const { cart | 
+85 21:43:18-21:49:53 app      KILLED by full e2e | DeliveryPoint.tsx | <p>{t("checkout.estimateNote")}</p> ->  | [phone] › tests/e2e/preview.spec.ts:82:88 › LP-04 the live price on the real menu, with ordering off › [LP-04] Craft Tea / PURE TEA: the pri
+86 21:49:53-21:51:23 app      KILLED TIMEOUT? by unit | OrderPage.tsx | shopTotalWins: t("qr.shopTotalWins") -> shopTotalWins: t("qr.save") | tests/unit/payments/payload.test.ts > P-21 tampered payloads > [P-21] P-04: any one character changed is rejected
+87 21:51:23-21:59:19 app      KILLED by e2e payments handoff | OrderPage.tsx | <p className="text-sm">{t("order.cannotKnow")}</p> ->  | [phone] › tests/e2e/handoff.spec.ts:147:5 › LN-13 no LINE ID, before and after the handoff › [LN-13] en: prepared says the shop has not been
+88 21:59:19-21:59:29 app      KILLED by e2e loyalty | CheckoutPage.tsx | useReward: form.useReward, seenTotal -> useReward: false, seenTotal | 

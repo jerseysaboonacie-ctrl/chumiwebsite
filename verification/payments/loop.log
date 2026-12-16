@@ -1,0 +1,22 @@
+##### try1 seed 748082906 start 2026-11-30 09:11:06 load { 17.55 23.35 15.89 }
+drove 100 errors 0
+{"seed": 748082906, "stats": {"cases": 100, "ui": 27, "qr": 95, "png": 95, "zero": 5, "overflow": 0, "rewfee": 35, "rewfee_ui": 15, "tier": 36, "flat": 25, "satang": 73, "big13": 15, "rewgesub": 13, "line": 47, "copy": 53, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 09:12:12 RESULT=PASS exit 0
+consecutive PASS: 1
+##### try2 seed 713482202 start 2026-11-30 09:12:21 load { 9.19 19.47 15.04 }
+drove 100 errors 1
+{"seed": 713482202, "stats": {"cases": 100, "ui": 27, "qr": 94, "png": 94, "zero": 5, "overflow": 1, "rewfee": 35, "rewfee_ui": 15, "tier": 36, "flat": 25, "satang": 69, "big13": 12, "rewgesub": 9, "line": 52, "copy": 47, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 09:13:42 RESULT=PASS exit 0
+consecutive PASS: 2
+##### try3 seed 284926054 start 2026-11-30 09:13:51 load { 7.01 16.12 14.20 }
+drove 100 errors 2
+{"seed": 284926054, "stats": {"cases": 100, "ui": 26, "qr": 93, "png": 93, "zero": 5, "overflow": 2, "rewfee": 35, "rewfee_ui": 15, "tier": 35, "flat": 25, "satang": 66, "big13": 10, "rewgesub": 10, "line": 44, "copy": 54, "totmax": 999999999999}}
+FAILS 0
+no-sleep 0 []
+end 2026-11-30 09:15:36 RESULT=PASS exit 0
+consecutive PASS: 3
+LOOP DONE consecutive=3 tries=3

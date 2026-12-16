@@ -1,0 +1,111 @@
+
+ RUN  v5.1.0 /private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/qaV2/clean
+
+ ✓ tests/unit/build/output.test.ts (46 tests) 36699ms
+   ✓ B-03 fixture content in the output (16)
+     ✓ [B-03] final: a file in public/ with ZZFIX stops the whole build 1512ms
+     ✓ [B-03] preview: a file in public/ with a fixture id stops the whole build 1100ms
+     ✓ [B-03] final: a.txt in the output folder 2161ms
+     ✓ [B-03] preview: a.txt in the output folder 2867ms
+     ✓ [B-03] preview: b.json in the output folder 347ms
+   ✓ B-05 a published PromptPay ID as the shop's target (30)
+     ✓ [B-05] 0891234567 488ms
+     ✓ [B-05] 012345678901234 487ms
+     ✓ [B-05] 004999000288505 332ms
+     ✓ [B-05] 004000006579718 566ms
+     ✓ [B-05] +66801234567 632ms
+     ✓ [B-05] 66801234567 608ms
+     ✓ [B-05] 66 80 123 4567 330ms
+     ✓ [B-05] 080 123 4567 340ms
+     ✓ [B-05] +66 89 123 4567 359ms
+     ✓ [B-05] 66891234567 517ms
+     ✓ [B-05] 0-8-9-9-9-9-9-9-9-9 390ms
+     ✓ [B-05] +66899999999 511ms
+     ✓ [B-05] 1-2345-67890-12-3 973ms
+     ✓ [B-05] 1 1111 11111 11 1 802ms
+     ✓ [B-05] 0049 9900 0288 505 686ms
+     ✓ [B-05] 00400-00065-79718 412ms
+     ✓ [B-05] the whole final build stops 10013ms
+     ✓ [B-05] the whole preview build stops 3221ms
+     ✓ [B-05] (control) another ID is accepted 3032ms
+ ✓ tests/unit/build/imports.test.ts (23 tests) 47018ms
+   ✓ B-01 clean builds with the draft menu (2)
+     ✓ [B-01] npm run build 1504ms
+     ✓ [B-01] npm run build:preview 1104ms
+   ✓ B-02 a production build never includes a test file (14)
+     ✓ [B-02] final: a fixture 1344ms
+     ✓ [B-02] final: a fixture, dynamically 2277ms
+     ✓ [B-02] final: a fixture as raw text 2789ms
+     ✓ [B-02] final: a fixture as a URL 3341ms
+     ✓ [B-02] final: a fixture through a glob 9094ms
+     ✓ [B-02] final: a harness file 5006ms
+     ✓ [B-02] preview: a fixture 6270ms
+     ✓ [B-02] preview: a fixture, dynamically 1467ms
+     ✓ [B-02] preview: a fixture as raw text 1404ms
+     ✓ [B-02] preview: a fixture as a URL 1454ms
+     ✓ [B-02] preview: a fixture through a glob 802ms
+     ✓ [B-02] preview: a harness file 803ms
+     ✓ [B-02] (control) without such an import both builds work, and e2e may use fixtures 3137ms
+     ✓ [B-02] the whole build command stops too 715ms
+   ✓ B-04 an e2e build writes only to dist-e2e (7)
+     ✓ [B-04] --outDir dist 492ms
+     ✓ [B-04] --outDir dist-preview 524ms
+     ✓ [B-04] no outDir 516ms
+     ✓ [B-04] --outDir ./dist/ 661ms
+     ✓ [B-04] --outDir dist/dist-e2e 552ms
+     ✓ [B-04] --outDir elsewhere 484ms
+     ✓ [B-04] (control) dist-e2e works 866ms
+ ✓ tests/unit/payments/qr.test.ts (56 tests) 1766ms
+   ✓ P-22 the matrix decodes to the payload (18)
+     ✓ [P-22] 200 seeded (target, amount) pairs (seed 22) 1488ms
+ ✓ tests/unit/architecture/imports.test.ts (8 tests) 767ms
+   ✓ AR-01 imports and forbidden globals (8)
+     ✓ [AR-01] core (and contracts) 459ms
+ ✓ tests/unit/order-pricing.test.ts (174 tests) 137ms
+ ✓ tests/unit/core-menu.test.ts (942 tests) 292ms
+ ✓ tests/unit/content/literals.test.ts (8 tests) 194ms
+ ✓ tests/unit/core-text.test.ts (121 tests) 178ms
+ ✓ tests/unit/content/load-content.test.ts (26 tests) 122ms
+ ✓ tests/unit/payments/payload.test.ts (184 tests) 150ms
+ ✓ tests/unit/core-shop.test.ts (227 tests) 43ms
+ ✓ tests/unit/build/content.test.ts (61 tests) 15388ms
+   ✓ B-06 what stops a build and what is only listed (19)
+     ✓ [B-06] a verified PromptPay ID passes 1392ms
+     ✓ [B-06] final stops: verified is null 831ms
+     ✓ [B-06] preview accepts: verified is null 1070ms
+     ✓ [B-06] final stops: the target changed after the scan 623ms
+     ✓ [B-06] preview accepts: the target changed after the scan 905ms
+     ✓ [B-06] final stops: the payee name changed after the scan 480ms
+     ✓ [B-06] preview accepts: the payee name changed after the scan 726ms
+     ✓ [B-06] final stops: there is no payee name to compare 487ms
+     ✓ [B-06] preview accepts: there is no payee name to compare 823ms
+     ✓ [B-06] final stops: an unknown key in menu.json 560ms
+     ✓ [B-06] final stops: an unknown key in shop.json 465ms
+     ✓ [B-06] final stops: a location at 0,0 580ms
+     ✓ [B-06] final stops: a test- id in menu.json 692ms
+     ✓ [B-06] final stops: an extra key in one strings file 666ms
+     ✓ [B-06] final stops: menu.json that is not JSON 683ms
+     ✓ [B-06] every other gap is listed and the final build still works 1167ms
+     ✓ [B-06] build:preview refuses when CF_PAGES is 1, and builds nothing 726ms
+     ✓ [B-06] the final build runs when CF_PAGES is set 1270ms
+ ✓ tests/unit/place-rollback.test.ts (42 tests) 54ms
+ ✓ tests/unit/payments/image.test.tsx (30 tests) 65ms
+ ✓ tests/unit/order-build.test.ts (158 tests) 34ms
+ ✓ tests/unit/content/pictures.test.ts (17 tests) 63ms
+ ✓ tests/unit/order-storage.test.ts (86 tests) 61ms
+ ✓ tests/unit/handoff-delivery.test.ts (201 tests) 24ms
+ ✓ tests/unit/handoff-hours.test.ts (111 tests) 26ms
+ ✓ tests/unit/content/strings.test.ts (60 tests) 22ms
+ ✓ tests/unit/loyalty.test.ts (105 tests) 12ms
+ ✓ tests/unit/order-capabilities.test.ts (126 tests) 19ms
+ ✓ tests/unit/content/golden-menu.test.ts (44 tests) 13ms
+ ✓ tests/unit/handoff-line.test.ts (57 tests) 12ms
+ ✓ tests/unit/core-money.test.ts (74 tests) 7ms
+ ✓ tests/unit/core-storage.test.ts (31 tests) 6ms
+
+ Test Files  26 passed (26)
+      Tests  3018 passed (3018)
+   Start at  20:26:11
+   Duration  53.98s (tests 98%, import 1%)
+
+JSON report written to /private/tmp/claude-504/-Users-a20714-Desktop-Chumi/a4719ed8-c3d9-4325-934c-c8266b2484b6/scratchpad/qaV2/unit-Asia_Bangkok.json

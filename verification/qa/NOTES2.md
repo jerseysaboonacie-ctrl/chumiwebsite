@@ -1,0 +1,5 @@
+- N5 real preview/fixture: all 7 sizes scroll beside/above/below 85+px (landscape 'below' limited by page end), map pans. Picker vs quote: 0 mismatches of 400k. fromPrice literal: shows 80 when 60 possible in synthetic menu (contract 0.8k allows).
+- Mac slept 8:59-9:08; mutations 9-12 + first sweep overlapped -> redo 9,12 ; sweep audit results deterministic but redo TAB.
+- unit survivors: order#20 deltas<=unit; order#23 caps.loyalty gate; payments mismatch amount, QUIET_ZONE 3 (check e2e), 02/0066 re-check, checkImage modules compare; loyalty e.at<expires in replay
+- closed order shows copy instructions w/o copy button. >7d order: 'I sent it' -> order gone on reload no notice.
+- qrToPng failing: nothing at all happens on screen.

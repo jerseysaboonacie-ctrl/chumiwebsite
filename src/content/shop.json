@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": { "th": "Chumi", "en": "Chumi" },
+  "address": { "th": "ซอยประเสริฐอิสลาม ตำบลบางตลาด อำเภอปากเกร็ด นนทบุรี 11120", "en": "Prasoet Islam Alley, Tambon Bang Talat, Pak Kret, Nonthaburi 11120" },
+  "location": { "lat": 13.8877101, "lng": 100.52237 },
+  "phone": "+66820908555",
+  "hours": { "timezone": "Asia/Bangkok", "weekly": { "mon": [{ "open": "10:00", "close": "19:00" }], "tue": [{ "open": "10:00", "close": "19:00" }], "wed": [{ "open": "10:00", "close": "19:00" }], "thu": [{ "open": "10:00", "close": "19:00" }], "fri": [{ "open": "10:00", "close": "19:00" }], "sat": [{ "open": "10:00", "close": "19:00" }], "sun": [] }, "special": [] },
+  "orderingWhenClosed": "block",
+  "lineAccountId": "@171bjvhw",
+  "promptPay": null,
+  "pickupEnabled": null,
+  "delivery": { "radiusMeters": null, "minimumSatang": null, "fee": null, "cashOnDelivery": null },
+  "loyaltyEnabled": null,
+  "loyalty": { "earnBasis": null, "stampsPerUnit": null, "minSubtotalSatang": null, "stampsForReward": null, "rewardSatang": null, "expiry": null },
+  "map": {
+    "urlTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": [{ "label": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" }],
+    "minZoom": 3,
+    "maxZoom": 19
+  },
+  "privacy": { "contact": null, "noticeApprovedOn": null }
+}

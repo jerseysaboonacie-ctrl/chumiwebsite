@@ -1,0 +1,17 @@
+## 17 404 routes: {"/item/":"Page not found | Page not found - Chumi","/item/a/b":"Page not found | Page not found - Chumi","/order/":"Page not found | Page not found - Chumi","/order/%E0%A4%A":"This order is not on this device | Order - - Chumi","/item/%00":"This item is not on the menu | Page not found - Chumi","/CART":"Page not found | Page not found - Chumi","/cart/":"Cart | Cart - Chumi","/index.html":"Page not found | Page not found - Chumi","/item/__proto__":"This item is not on the menu | Page not found - Chumi","/order/<script>":"This order is not on this device | Order - - Chumi","//evil.com":"Page not found | Page not found - Chumi","/?x=1":"Menu | Menu - Chumi","/item/craft-tea/":"Craft Tea | Choose options for Craft Tea - Chumi"}
+## 18 no JavaScript: เว็บไซต์นี้ต้องใช้ JavaScript
+
+This site needs JavaScript.
+## 18b app script blocked: ไม่สามารถแสดงหน้าเว็บนี้ได้
+This site cannot be shown
+
+เกิดข้อผิดพลาดในเว็บไซต์ กรุณาโหลดหน้านี้ใหม่ หากยังไม่ได้ผล กรุณาสอบถามร้านโดยตรง
+
+Something is wrong with this site. Please reload this page. If that does not help, please ask the shop directly.
+## 18c no css: renders
+## 19 qty edge: {"0":[false,"–"],"1":[true,"60 บาท"],"99":[true,"5,940 บาท"],"100":[false,"–"],"-1":[false,"–"],"1.5":[false,"–"],"abc":[false,"–"],"":[false,"–"],"๕":[false,"–"],"1e2":[false,"–"]," 7 ":[true,"420 บาท"],"007":[true,"420 บาท"],"over":["The quantity must be a whole number from 1 to 99."],"cart0":1,"cart0after":0}
+## 20 tiles blocked preview find-us: Find us / The opening hours are not known yet / Address / Address coming soon / Location coming soon / The map could not be loaded / Try loading the map again / The shop's LINE account / The shop's LINE account is coming soon
+## 21 closing then back to a closed order: Order CM-261130-YF2G1Z / Order number CM-261130-YF2G1Z / Saved at 2026-11-30 09:14 (Thailand time) / Status on this device / Closed on this device only; the shop is not told / This site cannot know whether the message was sent or whether the shop has seen it. Please wait for the shop's reply in the chat. / What you must do next / This site cannot send the order, and the shop has not been told. Copy the text and send it to the shop yourself. / Payment / Cash: pay at the shop when you pick up. / Items / Assam Milk Tea × 1 / ฿60 / Sweetness: 50% / Total / ฿60 / Method / Pick up at the shop / Menu revision 1f6c9ad618d4 / Text to send to the shop / This text contains the personal details you typed. / ทดสอบ / TEST - NOT A REAL ORDER / ออเดอร์ใหม่ CM-261130-YF2G1Z / เวลา 2026-11-30 09:14 (เวลาไทย
+## 22 LINE tap stores state first: ["chumi:orders:preview:line_open_requested","click-bubbled","window"]
+## 23 resend byte identical after reload+lang: true
+## 24 order revisit many days later: {"qr":1,"st":"คุณแจ้งเว็บไซต์ว่าคุณส่งข้อความแล้ว เว็บไซต์ตรวจสอบไม่ได้","notice":0,"after":0}

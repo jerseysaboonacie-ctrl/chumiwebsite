@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "ownerApprovedOn": "2026-01-02",
+  "categories": [
+    { "id": "test-cat-main", "name": { "th": "ZZFIX หมวดหลัก", "en": "ZZFIX Main" } },
+    { "id": "test-cat-edge", "name": { "th": "ZZFIX หมวดพิเศษ", "en": "ZZFIX Edge" } }
+  ],
+  "optionGroups": [
+    {
+      "id": "test-group-level", "label": { "th": "ZZFIX ระดับ", "en": "ZZFIX Level" }, "selection": "single", "min": 1, "max": 1,
+      "options": [
+        { "id": "test-level-low", "label": { "th": "ZZFIX น้อย", "en": "ZZFIX Low" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "test-level-mid", "label": { "th": "ZZFIX กลาง", "en": "ZZFIX Mid" }, "description": { "th": "ZZFIX คำอธิบาย", "en": "ZZFIX Described" }, "deltaSatang": 0, "available": true },
+        { "id": "test-level-high", "label": { "th": "ZZFIX มาก", "en": "ZZFIX High" }, "description": null, "deltaSatang": 300, "available": true }
+      ]
+    },
+    {
+      "id": "test-group-extra", "label": { "th": "ZZFIX เพิ่ม", "en": "ZZFIX Extra" }, "selection": "multi", "min": 0, "max": 2,
+      "options": [
+        { "id": "test-extra-a", "label": { "th": "ZZFIX เพิ่มเอ", "en": "ZZFIX Extra A" }, "description": null, "deltaSatang": 1000, "available": true },
+        { "id": "test-extra-b", "label": { "th": "ZZFIX เพิ่มบี", "en": "ZZFIX Extra B" }, "description": null, "deltaSatang": 1550, "available": true },
+        { "id": "test-extra-zero", "label": { "th": "ZZFIX เพิ่มศูนย์", "en": "ZZFIX Extra Zero" }, "description": null, "deltaSatang": 0, "available": true },
+        { "id": "test-extra-off", "label": { "th": "ZZFIX เพิ่มหมด", "en": "ZZFIX Extra Off" }, "description": null, "deltaSatang": 2000, "available": false },
+        { "id": "test-extra-null", "label": { "th": "ZZFIX เพิ่มไม่ทราบ", "en": "ZZFIX Extra Null" }, "description": null, "deltaSatang": null, "available": true }
+      ]
+    },
+    {
+      "id": "test-group-swap", "label": { "th": "ZZFIX เปลี่ยน", "en": "ZZFIX Swap" }, "selection": "single", "min": 0, "max": 1,
+      "options": [
+        { "id": "test-swap-one", "label": { "th": "ZZFIX เปลี่ยนหนึ่ง", "en": "ZZFIX Swap One" }, "description": null, "deltaSatang": 2000, "available": true },
+        { "id": "test-swap-two", "label": { "th": "ZZFIX เปลี่ยนสอง", "en": "ZZFIX Swap Two" }, "description": null, "deltaSatang": 0, "available": true }
+      ]
+    },
+    {
+      "id": "test-group-two", "label": { "th": "ZZFIX เลือกสอง", "en": "ZZFIX Two" }, "selection": "multi", "min": 2, "max": 2,
+      "options": [
+        { "id": "test-two-a", "label": { "th": "ZZFIX สองเอ", "en": "ZZFIX Two A" }, "description": null, "deltaSatang": 500, "available": true },
+        { "id": "test-two-b", "label": { "th": "ZZFIX สองบี", "en": "ZZFIX Two B" }, "description": null, "deltaSatang": 700, "available": true },
+        { "id": "test-two-c", "label": { "th": "ZZFIX สองซี", "en": "ZZFIX Two C" }, "description": null, "deltaSatang": 0, "available": true }
+      ]
+    },
+    {
+      "id": "test-group-dead", "label": { "th": "ZZFIX ไม่มีให้เลือก", "en": "ZZFIX Dead" }, "selection": "single", "min": 1, "max": 1,
+      "options": [
+        { "id": "test-dead-off", "label": { "th": "ZZFIX หมด", "en": "ZZFIX Dead Off" }, "description": null, "deltaSatang": 0, "available": false },
+        { "id": "test-dead-null", "label": { "th": "ZZFIX ไม่ทราบ", "en": "ZZFIX Dead Null" }, "description": null, "deltaSatang": null, "available": true }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "test-item-single", "categoryId": "test-cat-main", "name": { "th": "ZZFIX เดี่ยว", "en": "ZZFIX Single" },
+      "description": { "th": "ZZFIX รายละเอียด", "en": "ZZFIX Single described" }, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 4500, "available": true }],
+      "optionGroups": [{ "groupId": "test-group-level", "variantIds": null }, { "groupId": "test-group-extra", "variantIds": null }]
+    },
+    {
+      "id": "test-item-sizes", "categoryId": "test-cat-main", "name": { "th": "ZZFIX หลายขนาด", "en": "ZZFIX Sizes" }, "description": null, "available": true,
+      "variants": [
+        { "id": "test-var-s", "label": { "th": "ZZFIX เล็ก", "en": "ZZFIX S" }, "priceSatang": 4000, "available": true },
+        { "id": "test-var-m", "label": { "th": "ZZFIX กลาง", "en": "ZZFIX M" }, "priceSatang": 5000, "available": true },
+        { "id": "test-var-l", "label": { "th": "ZZFIX ใหญ่", "en": "ZZFIX L" }, "priceSatang": 6025, "available": true },
+        { "id": "test-var-null", "label": { "th": "ZZFIX ไม่ทราบราคา", "en": "ZZFIX Unpriced" }, "priceSatang": null, "available": true },
+        { "id": "test-var-off", "label": { "th": "ZZFIX หมด", "en": "ZZFIX Off" }, "priceSatang": 1000, "available": false }
+      ],
+      "optionGroups": [
+        { "groupId": "test-group-level", "variantIds": null },
+        { "groupId": "test-group-extra", "variantIds": null },
+        { "groupId": "test-group-swap", "variantIds": ["test-var-m", "test-var-l"] }
+      ]
+    },
+    {
+      "id": "test-item-plain", "categoryId": "test-cat-main", "name": { "th": "ZZFIX ธรรมดา", "en": "ZZFIX Plain" }, "description": null, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 2550, "available": true }], "optionGroups": []
+    },
+    {
+      "id": "test-item-two", "categoryId": "test-cat-main", "name": { "th": "ZZFIX สองอย่าง", "en": "ZZFIX Pick Two" }, "description": null, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 3000, "available": true }],
+      "optionGroups": [{ "groupId": "test-group-level", "variantIds": null }, { "groupId": "test-group-two", "variantIds": null }]
+    },
+    {
+      "id": "test-item-free", "categoryId": "test-cat-edge", "name": { "th": "ZZFIX ฟรี", "en": "ZZFIX Free" }, "description": null, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 0, "available": true }], "optionGroups": []
+    },
+    {
+      "id": "test-item-off", "categoryId": "test-cat-edge", "name": { "th": "ZZFIX ปิดขาย", "en": "ZZFIX Off" }, "description": null, "available": false,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 4000, "available": true }], "optionGroups": []
+    },
+    {
+      "id": "test-item-null", "categoryId": "test-cat-edge", "name": { "th": "ZZFIX ถามร้าน", "en": "ZZFIX Ask" }, "description": null, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": null, "available": true }], "optionGroups": []
+    },
+    {
+      "id": "test-item-dead", "categoryId": "test-cat-edge", "name": { "th": "ZZFIX เลือกไม่ได้", "en": "ZZFIX Dead End" }, "description": null, "available": true,
+      "variants": [{ "id": "test-var-only", "label": null, "priceSatang": 4000, "available": true }],
+      "optionGroups": [{ "groupId": "test-group-dead", "variantIds": null }]
+    },
+    {
+      "id": "test-item-half", "categoryId": "test-cat-edge", "name": { "th": "ZZFIX ครึ่งเดียว", "en": "ZZFIX Half" }, "description": null, "available": true,
+      "variants": [
+        { "id": "test-var-dead", "label": { "th": "ZZFIX เลือกไม่ได้", "en": "ZZFIX Dead" }, "priceSatang": 1000, "available": true },
+        { "id": "test-var-live", "label": { "th": "ZZFIX เลือกได้", "en": "ZZFIX Live" }, "priceSatang": 4800, "available": true }
+      ],
+      "optionGroups": [{ "groupId": "test-group-dead", "variantIds": ["test-var-dead"] }]
+    }
+  ]
+}

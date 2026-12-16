@@ -1,0 +1,34 @@
+TAB reached 2 of 27 (radios 7) 
+    x12 preview 320 th item added ; preview 320 en item added ; preview 390 th item added ; preview 390 en item added
+TAB reached 4 of 13 (radios 0) 
+    x6 preview 320 th checkout errors ; preview 320 en checkout errors ; preview 390 th checkout errors ; preview 390 en checkout errors
+TAB reached 2 of 9 (radios 0) 
+    x6 preview 320 th order prepared ; preview 320 en order prepared ; preview 390 th order prepared ; preview 390 en order prepared
+TAB reached 2 of 11 (radios 0) 
+    x18 preview 320 th copy fallback ; preview 320 en copy fallback ; preview 390 th copy fallback ; preview 390 en copy fallback
+TAB reached 2 of 10 (radios 0) 
+    x6 preview 320 th order copied ; preview 320 en order copied ; preview 390 th order copied ; preview 390 en order copied
+TAB reached 1 of 9 (radios 0) 
+    x6 preview 320 th order sent ; preview 320 en order sent ; preview 390 th order sent ; preview 390 en order sent
+TAB reached 0 of 7 (radios 0) 
+    x18 preview 320 th order closed ; preview 320 en order closed ; preview 390 th order closed ; preview 390 en order closed
+EXT tile.openstreetmap.org 
+    x12 preview 320 th ; preview 320 en ; preview 390 th ; preview 390 en
+TAB reached 15 of 17 (radios 0) 
+    x6 preview 320 en / ; preview 390 en / ; preview 1280 en / ; prevfull 320 en /
+TAB reached 5 of 7 (radios 0) 
+    x3 final 320 en / ; final 390 en / ; final 1280 en /
+TAB reached 2 of 12 (radios 0) 
+    x18 e2e 320 th item added ; e2e 320 th copy fallback ; e2e 320 en item added ; e2e 320 en copy fallback
+TAB reached 4 of 15 (radios 2) 
+    x12 e2e 320 th checkout errors ; e2e 320 en checkout errors ; e2e 390 th checkout errors ; e2e 390 en checkout errors
+TAB reached 8 of 18 (radios 2) 
+    x12 e2e 320 th checkout delivery ; e2e 320 en checkout delivery ; e2e 390 th checkout delivery ; e2e 390 en checkout delivery
+TAB reached 3 of 10 (radios 0) 
+    x12 e2e 320 th order prepared ; e2e 320 en order prepared ; e2e 390 th order prepared ; e2e 390 en order prepared
+TAB reached 3 of 12 (radios 0) 
+    x12 e2e 320 th order copied ; e2e 320 en order copied ; e2e 390 th order copied ; e2e 390 en order copied
+EXT zzfix.invalid 
+    x6 e2e 320 th ; e2e 320 en ; e2e 390 th ; e2e 390 en
+TAB reached 14 of 16 (radios 0) 
+    x3 e2e 320 en / ; e2e 390 en / ; e2e 1280 en /
